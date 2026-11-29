@@ -78,6 +78,57 @@
           <h2 class="addons-title" id="addons-title">Adicionais</h2>
           <ul class="addon-list">
             <li>
+              <button type="button" class="addon" data-item="making" data-price="700" aria-pressed="false" aria-label="Selecionar Making Of" aria-disabled="true">
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="addon-label">
+                  <span class="addon-name">Making Of</span>
+                  <span
+                    class="info-btn"
+                    role="button"
+                    tabindex="0"
+                    data-info="Captação dos bastidores da preparação da noiva e do noivo antes da cerimônia."
+                    aria-label="O que é Making Of?"
+                    >?</span
+                  >
+                </span>
+                <span class="addon-price">R$ 700</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="addon" data-item="festa" data-price="400" aria-pressed="false" aria-label="Selecionar Festa" aria-disabled="true">
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="addon-label">
+                  <span class="addon-name">Festa</span>
+                  <span
+                    class="info-btn"
+                    role="button"
+                    tabindex="0"
+                    data-info="Cobertura da festa após a cerimônia: pista, brinde e momentos com os convidados."
+                    aria-label="O que é Festa?"
+                    >?</span
+                  >
+                </span>
+                <span class="addon-price">R$ 400</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="addon" data-item="drone" data-price="400" aria-pressed="false" aria-label="Selecionar Drone" aria-disabled="true">
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="addon-label">
+                  <span class="addon-name">Drone</span>
+                  <span
+                    class="info-btn"
+                    role="button"
+                    tabindex="0"
+                    data-info="Imagens aéreas do local e do grande dia, sujeitas à viabilidade de voo."
+                    aria-label="O que é Drone?"
+                    >?</span
+                  >
+                </span>
+                <span class="addon-price">R$ 400</span>
+              </button>
+            </li>
+            <li>
               <button
                 type="button"
                 class="addon"
@@ -125,57 +176,6 @@
                   >
                 </span>
                 <span class="addon-price">R$ 1.999</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="addon" data-item="making" data-price="700" aria-pressed="false" aria-label="Selecionar Making Of" aria-disabled="true">
-                <span class="pick-check" aria-hidden="true"></span>
-                <span class="addon-label">
-                  <span class="addon-name">Making Of</span>
-                  <span
-                    class="info-btn"
-                    role="button"
-                    tabindex="0"
-                    data-info="Bastidores da preparação da noiva e do noivo antes da cerimônia."
-                    aria-label="O que é Making Of?"
-                    >?</span
-                  >
-                </span>
-                <span class="addon-price">R$ 700</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="addon" data-item="festa" data-price="400" aria-pressed="false" aria-label="Selecionar Festa" aria-disabled="true">
-                <span class="pick-check" aria-hidden="true"></span>
-                <span class="addon-label">
-                  <span class="addon-name">Festa</span>
-                  <span
-                    class="info-btn"
-                    role="button"
-                    tabindex="0"
-                    data-info="Cobertura da festa após a cerimônia: pista, brinde e momentos com os convidados."
-                    aria-label="O que é Festa?"
-                    >?</span
-                  >
-                </span>
-                <span class="addon-price">R$ 400</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="addon" data-item="drone" data-price="400" aria-pressed="false" aria-label="Selecionar Drone" aria-disabled="true">
-                <span class="pick-check" aria-hidden="true"></span>
-                <span class="addon-label">
-                  <span class="addon-name">Drone</span>
-                  <span
-                    class="info-btn"
-                    role="button"
-                    tabindex="0"
-                    data-info="Imagens aéreas do local e do grande dia, sujeitas à viabilidade de voo."
-                    aria-label="O que é Drone?"
-                    >?</span
-                  >
-                </span>
-                <span class="addon-price">R$ 400</span>
               </button>
             </li>
             <li>
@@ -251,18 +251,35 @@
             <summary class="faq-summary">Dúvidas gerais</summary>
             <div class="faq-list">
               <details class="faq-item">
-                <summary>Qual a diferença entre Storymaker e Teaser?</summary>
+                <summary>Qual a diferença entre teaser vertical e horizontal?</summary>
                 <p>
-                  O Storymaker é a cobertura do dia em formato Stories: vídeos
-                  verticais e fotos pontuais, prontos para postar. Já o Teaser
-                  entra como adicional e pode ser vertical, usando os melhores
-                  takes do dia, ou horizontal, criado do zero com uma
-                  captação mais dedicada e mais um profissional no evento.
+                  O <strong>teaser vertical ↑</strong> é mais pensado para
+                  <strong>reels</strong>: usamos os melhores takes do dia para
+                  criar um vídeo rápido, dinâmico e pronto para postar.
+                </p>
+                <p>
+                  O <strong>teaser horizontal →</strong> é mais
+                  <strong>cinema</strong>: ele é criado do zero, com uma
+                  captação mais dedicada e mais um profissional no evento para
+                  construir esse filme com mais cuidado.
                 </p>
               </details>
               <details class="faq-item">
                 <summary>Vocês gravam com câmera ou celular?</summary>
                 <p>Com câmera profissional em todos os serviços.</p>
+              </details>
+              <details class="faq-item">
+                <summary>O que está incluso fechando só o pacote Storymaker, sem adicional?</summary>
+                <p>
+                  Fechando apenas o <strong>Storymaker</strong>, está inclusa a
+                  <strong>captação com câmera profissional da cerimônia</strong>
+                  e também o <strong>ensaio dos noivos após a cerimônia</strong>.
+                </p>
+                <p>
+                  Os adicionais como <strong>Making Of</strong>,
+                  <strong>Festa</strong>, <strong>Drone</strong> e os dois
+                  formatos de <strong>Teaser</strong> ficam à parte.
+                </p>
               </details>
               <details class="faq-item">
                 <summary>Em quanto tempo os Stories são postados?</summary>
