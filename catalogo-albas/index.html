@@ -72,44 +72,61 @@
               <span class="service-price">R$ 1.490</span>
             </span>
           </button>
-
-          <button
-            type="button"
-            class="service"
-            data-item="teaser"
-            data-price="1999"
-            aria-pressed="false"
-            aria-label="Selecionar Teaser"
-          >
-            <span class="service-head">
-              <h2 class="service-title">Teaser</h2>
-              <span
-                class="info-btn"
-                role="button"
-                tabindex="0"
-                data-info="Filme curto cinematográfico de até 1 minuto e meio, em formato horizontal ou vertical — ideal para projetor, YouTube e redes."
-                aria-label="O que é Teaser?"
-                >?</span
-              >
-            </span>
-            <ul class="service-desc">
-              <li>Filme 1:30 minutos</li>
-              <li>Horizontal ou vertical</li>
-            </ul>
-            <span class="price-row">
-              <span class="pick-check" aria-hidden="true"></span>
-              <span class="service-price">R$ 1.999</span>
-            </span>
-          </button>
         </div>
-
-        <p class="combo" id="comboHint">
-          <strong>15% off</strong> fechando os dois
-        </p>
 
         <section class="addons is-locked" id="addonsBlock" aria-labelledby="addons-title">
           <h2 class="addons-title" id="addons-title">Adicionais</h2>
           <ul class="addon-list">
+            <li>
+              <button
+                type="button"
+                class="addon"
+                data-item="teaser-vertical"
+                data-price="899"
+                aria-pressed="false"
+                aria-label="Selecionar Teaser vertical"
+                aria-disabled="true"
+              >
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="addon-label">
+                  <span class="addon-name">Teaser vertical</span>
+                  <span
+                    class="info-btn"
+                    role="button"
+                    tabindex="0"
+                    data-info="Usamos os melhores takes do casamento para criar um vídeo vertical de até 1:30, pensado para redes sociais e compartilhamento rápido."
+                    aria-label="O que é Teaser vertical?"
+                    >?</span
+                  >
+                </span>
+                <span class="addon-price">R$ 899</span>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="addon"
+                data-item="teaser-horizontal"
+                data-price="1999"
+                aria-pressed="false"
+                aria-label="Selecionar Teaser horizontal"
+                aria-disabled="true"
+              >
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="addon-label">
+                  <span class="addon-name">Teaser horizontal</span>
+                  <span
+                    class="info-btn"
+                    role="button"
+                    tabindex="0"
+                    data-info="Um vídeo criado totalmente do zero, com mais um profissional no dia para construir esse teaser horizontal de até 1:30 com linguagem mais cinematográfica."
+                    aria-label="O que é Teaser horizontal?"
+                    >?</span
+                  >
+                </span>
+                <span class="addon-price">R$ 1.999</span>
+              </button>
+            </li>
             <li>
               <button type="button" class="addon" data-item="making" data-price="700" aria-pressed="false" aria-label="Selecionar Making Of" aria-disabled="true">
                 <span class="pick-check" aria-hidden="true"></span>
@@ -237,9 +254,10 @@
                 <summary>Qual a diferença entre Storymaker e Teaser?</summary>
                 <p>
                   O Storymaker é a cobertura do dia em formato Stories: vídeos
-                  verticais e fotos pontuais, prontos para postar. O Teaser é um
-                  filme cinematográfico de até 1:30, em horizontal ou vertical —
-                  ideal para projetor, YouTube e redes.
+                  verticais e fotos pontuais, prontos para postar. Já o Teaser
+                  entra como adicional e pode ser vertical, usando os melhores
+                  takes do dia, ou horizontal, criado do zero com uma
+                  captação mais dedicada e mais um profissional no evento.
                 </p>
               </details>
               <details class="faq-item">
@@ -259,7 +277,7 @@
                 <summary>Dá para fechar só o Pré-wedding?</summary>
                 <p>
                   Sim. Você pode marcar Pré-wedding vídeo, fotos ou os dois,
-                  sem precisar fechar Storymaker ou Teaser do dia.
+                  sem precisar fechar Storymaker do dia.
                 </p>
               </details>
               <details class="faq-item">
@@ -305,13 +323,11 @@
 
     <script>
       (function () {
-        var COMBO = 2990;
         var PREWEDDING_COMBO = 2000;
         var services = Array.prototype.slice.call(document.querySelectorAll(".service"));
         var addons = Array.prototype.slice.call(document.querySelectorAll(".addon"));
         var totalEl = document.getElementById("totalValue");
         var totalWasEl = document.getElementById("totalWas");
-        var comboHint = document.getElementById("comboHint");
         var preweddingComboHint = document.getElementById("preweddingComboHint");
         var waBtn = document.getElementById("waBtn");
         var addonsBlock = document.getElementById("addonsBlock");
@@ -390,9 +406,6 @@
           var story = selServices.some(function (b) {
             return b.getAttribute("data-item") === "story";
           });
-          var teaser = selServices.some(function (b) {
-            return b.getAttribute("data-item") === "teaser";
-          });
 
           var listTotal = 0;
           selServices.forEach(function (b) {
@@ -404,18 +417,10 @@
 
           var total = 0;
           var lines = [];
-
-          if (story && teaser) {
-            total += COMBO;
-            lines.push("Storymaker + Teaser (fechando junto)");
-            comboHint.classList.add("is-active");
-          } else {
-            comboHint.classList.remove("is-active");
-            selServices.forEach(function (b) {
-              total += Number(b.getAttribute("data-price"));
-              lines.push(b.querySelector(".service-title").textContent.trim());
-            });
-          }
+          selServices.forEach(function (b) {
+            total += Number(b.getAttribute("data-price"));
+            lines.push(b.querySelector(".service-title").textContent.trim());
+          });
 
           var preVideo = selAddons.some(function (b) {
             return b.getAttribute("data-item") === "prewedding-video";
