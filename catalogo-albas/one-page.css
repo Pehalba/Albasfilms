@@ -147,7 +147,7 @@ button {
 
 .services {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   border-top: 1px solid var(--light-line);
 }
 
@@ -162,7 +162,7 @@ button {
 
 .service {
   position: relative;
-  padding: 28px 20px 26px;
+  padding: 28px 20px 14px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -434,8 +434,14 @@ button {
 }
 
 .addons {
-  padding: 28px 24px 8px;
+  padding: 12px 24px 8px;
+}
+
+.addons.extras {
   border-top: 1px solid var(--light-line);
+  background: #f3efe8;
+  padding-top: 28px;
+  padding-bottom: 20px;
 }
 
 .addons-title {
@@ -444,6 +450,71 @@ button {
   font-size: 22px;
   text-align: center;
   margin-bottom: 12px;
+}
+
+.addons-title-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.addons-title-marquee {
+  overflow: hidden;
+  margin: 0 -24px 4px;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.addons-title-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: addons-title-marquee 18s linear infinite;
+}
+
+.addons-title-group {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  width: max-content;
+}
+
+.addons-title-marquee:hover .addons-title-track {
+  animation-play-state: paused;
+}
+
+.addons-title-item {
+  flex: 0 0 auto;
+  padding: 0 4px;
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  color: var(--black);
+}
+
+.addons-title-sep {
+  flex: 0 0 auto;
+  padding: 0 18px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--mid);
+}
+
+@keyframes addons-title-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .addon-list {
