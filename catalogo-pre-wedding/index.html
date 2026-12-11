@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex,nofollow,noarchive" />
-    <title>Catálogo Albas | Pré-Wedding 2026</title>
+    <title>Catálogo Albas | Pré-Wedding 2026 – 2027</title>
     <link rel="icon" href="../assets/favicon-af.png" type="image/png" sizes="any" />
     <link rel="apple-touch-icon" href="../assets/favicon-af.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,68 +47,138 @@
           <div class="one-cover-text">
             <p class="one-cover-eyebrow">Albas Films</p>
             <h1 class="one-cover-title">Catálogo</h1>
-            <p class="one-cover-year">2026</p>
-            <p class="one-cover-brand">Pré-Wedding · Foto e Vídeo</p>
+            <p class="one-cover-year">2026 – 2027</p>
+            <p class="one-cover-brand">Pré-Wedding</p>
           </div>
         </header>
 
-        <div class="one-stack">
-          <section class="stack-block stack-block--package" aria-labelledby="pkg-inicial-title">
-            <h2 class="stack-title" id="pkg-inicial-title">Pacote inicial</h2>
+        <p class="pick-hint">Marque os serviços para montar o orçamento.</p>
 
-            <ul class="pkg-list">
-              <li>2 profissionais</li>
-              <li>Teaser de até 1:30</li>
-              <li>1h30 de captação no nascer ou pôr do sol</li>
-              <li>Direção de poses</li>
-            </ul>
+        <section class="offer-block" aria-labelledby="servicos-title">
+          <h2 class="offer-title" id="servicos-title">Serviços</h2>
+          <ul class="offer-list">
+            <li>
+              <button
+                type="button"
+                class="offer-pick service"
+                data-item="prewedding-video"
+                data-price="1399"
+                aria-pressed="false"
+                aria-label="Selecionar Pré-wedding vídeo"
+              >
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="offer-pick-body">
+                  <span class="offer-item-head">
+                    <span class="offer-name">Pré-wedding vídeo</span>
+                    <span class="offer-price">R$ 1.399</span>
+                  </span>
+                  <ul class="offer-desc">
+                    <li>2 profissionais</li>
+                    <li>Teaser de até 1 minuto e 30 segundos</li>
+                    <li>1h30 de captação no nascer ou pôr do sol</li>
+                    <li>Direção de poses</li>
+                    <li>Drone incluso</li>
+                  </ul>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="offer-pick service"
+                data-item="prewedding-foto"
+                data-price="990"
+                aria-pressed="false"
+                aria-label="Selecionar Pré-wedding fotos"
+              >
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="offer-pick-body">
+                  <span class="offer-item-head">
+                    <span class="offer-name">Pré-wedding fotos</span>
+                    <span class="offer-price">R$ 990</span>
+                  </span>
+                  <ul class="offer-desc">
+                    <li>Ensaio fotográfico do casal</li>
+                    <li>Captação no nascer ou pôr do sol</li>
+                    <li>Drone incluso</li>
+                  </ul>
+                </span>
+              </button>
+            </li>
+            <li class="offer-combo-row">
+              <p class="offer-combo" id="comboHint">
+                <strong>16% off</strong> · Pré-wedding vídeo + fotos
+                <span class="offer-combo-prices">
+                  <s>R$ 2.389</s>
+                  <span>R$ 2.000</span>
+                </span>
+              </p>
+            </li>
+          </ul>
+        </section>
 
-            <h3 class="pkg-subtitle">Material entregue:</h3>
-            <ul class="pkg-list pkg-list--deliverables">
-              <li>Teaser</li>
-            </ul>
-
-            <div class="pkg-price">
-              <span class="pkg-price-label">Pacote inicial:</span>
-              <span class="pkg-price-value">R$ 1.799</span>
-            </div>
-          </section>
-
-          <section class="stack-block stack-block--addons" aria-labelledby="pkg-opcionais-title">
-            <h2 class="stack-title" id="pkg-opcionais-title">Opcionais</h2>
-
-            <ul class="addon-stack-list">
-              <li>
-                <span class="addon-name">35 fotos</span>
-                <span class="addon-price">R$ 599</span>
-              </li>
-              <li>
-                <span class="addon-name">Drone</span>
-                <span class="addon-price">R$ 400</span>
-              </li>
-              <li class="addon-stack-note">
-                Desconto de R$ 400 no pré-wedding caso tenha o fechamento agora de Storymaker ou Teaser para o
-                casamento
-              </li>
-            </ul>
-          </section>
-        </div>
-
-        <p class="one-disclaimer">
-          Valores válidos para ensaios pré-wedding fechados em 2026 · Há cobrança de taxa de deslocamento e hospedagem
-          para fora de Curitiba · Drone sujeito à viabilidade de voo
-        </p>
-
-        <div class="one-cta">
-          <p class="one-cta-text">Dúvidas ou reserva de data? Fale com a gente no WhatsApp.</p>
+        <div class="total-bar" id="totalBar">
+          <div class="total-copy">
+            <span class="total-label">Total</span>
+            <strong class="total-value">
+              <s class="total-was" id="totalWas" hidden></s>
+              <span id="totalValue">R$ 0</span>
+            </strong>
+          </div>
           <a
             class="cta-btn"
+            id="waBtn"
             href="https://wa.me/5541996162793?text=J%C3%A1%20analisei%20o%20cat%C3%A1logo%20de%20pr%C3%A9-wedding"
             target="_blank"
             rel="noopener noreferrer"
             >Falar no WhatsApp</a
           >
+          <p class="one-disclaimer">Valores válidos para ensaios pré-wedding fechados em 2026 e 2027 ·</p>
         </div>
+
+        <section class="faq" aria-label="Dúvidas gerais">
+          <details class="faq-block">
+            <summary class="faq-summary">Dúvidas gerais</summary>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Qual a diferença entre vídeo e fotos?</summary>
+                <p>
+                  O <strong>pré-wedding vídeo</strong> é um teaser cinematográfico de até
+                  1 minuto e 30 segundos. O <strong>pré-wedding fotos</strong> é o ensaio
+                  fotográfico do casal.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>O que é o pacote vídeo + fotos?</summary>
+                <p>
+                  É a contratação conjunta dos dois serviços, com
+                  <strong>16% de desconto</strong> — de R$ 2.389 por R$ 2.000.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>Tem desconto fechando junto com o casamento?</summary>
+                <p>
+                  Sim. Há desconto de <strong>R$ 400</strong> no pré-wedding caso tenha o
+                  fechamento agora de Storymaker ou Teaser para o casamento.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>O drone está incluso?</summary>
+                <p>
+                  Sim. O drone já entra nos serviços de pré-wedding, sujeito à
+                  <strong>viabilidade de voo</strong> conforme clima e local.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>Como reservar?</summary>
+                <p>
+                  É só chamar no WhatsApp, alinhar o serviço e seguir com a contratação.
+                  A gente te orienta em cada passo.
+                </p>
+              </details>
+            </div>
+          </details>
+        </section>
 
         <footer class="one-foot">
           <span>Albas Films</span>
@@ -116,5 +186,92 @@
         </footer>
       </article>
     </div>
+
+    <script>
+      (function () {
+        var COMBO_TOTAL = 2000;
+        var COMBO_LIST = 2389;
+        var services = Array.prototype.slice.call(document.querySelectorAll(".service"));
+        var totalEl = document.getElementById("totalValue");
+        var totalWasEl = document.getElementById("totalWas");
+        var waBtn = document.getElementById("waBtn");
+        var comboHint = document.getElementById("comboHint");
+
+        function money(n) {
+          return "R$ " + n.toLocaleString("pt-BR");
+        }
+
+        function selected(btns) {
+          return btns.filter(function (b) {
+            return b.getAttribute("aria-pressed") === "true";
+          });
+        }
+
+        function toggle(btn) {
+          var on = btn.getAttribute("aria-pressed") === "true";
+          btn.setAttribute("aria-pressed", on ? "false" : "true");
+          btn.classList.toggle("is-selected", !on);
+          update();
+        }
+
+        function update() {
+          var selServices = selected(services);
+          var hasVideo = selServices.some(function (b) {
+            return b.getAttribute("data-item") === "prewedding-video";
+          });
+          var hasFoto = selServices.some(function (b) {
+            return b.getAttribute("data-item") === "prewedding-foto";
+          });
+          var combo = hasVideo && hasFoto;
+
+          var listTotal = 0;
+          var lines = [];
+          selServices.forEach(function (b) {
+            listTotal += Number(b.getAttribute("data-price"));
+            lines.push(b.querySelector(".offer-name").textContent.trim());
+          });
+
+          var total = combo ? COMBO_TOTAL : listTotal;
+
+          comboHint.classList.toggle("is-active", combo);
+          totalEl.textContent = money(total);
+
+          if (combo && COMBO_LIST > total) {
+            totalWasEl.hidden = false;
+            totalWasEl.textContent = money(COMBO_LIST);
+          } else {
+            totalWasEl.hidden = true;
+            totalWasEl.textContent = "";
+          }
+
+          var baseWa = "https://wa.me/5541996162793?text=";
+          if (!lines.length) {
+            waBtn.href = baseWa + "J%C3%A1%20analisei%20o%20cat%C3%A1logo%20de%20pr%C3%A9-wedding";
+          } else {
+            var msgLines = combo ? ["Pré-wedding vídeo + fotos"] : lines;
+            waBtn.href =
+              baseWa +
+              encodeURIComponent(
+                "Olá! Analisei o catálogo de pré-wedding e tenho interesse em:\n\n" +
+                  msgLines
+                    .map(function (l) {
+                      return "• " + l;
+                    })
+                    .join("\n") +
+                  "\n\nTotal estimado: " +
+                  money(total)
+              );
+          }
+        }
+
+        services.forEach(function (b) {
+          b.addEventListener("click", function () {
+            toggle(b);
+          });
+        });
+
+        update();
+      })();
+    </script>
   </body>
 </html>
