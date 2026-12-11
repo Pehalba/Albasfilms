@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="one-page.css?v=20260311f" />
+    <link rel="stylesheet" href="one-page.css?v=20260311g" />
   </head>
   <body class="one-page-body">
     <div class="deck-shell">
@@ -26,284 +26,165 @@
 
       <article class="page single-page" aria-label="Catálogo Casamentos">
         <div class="catalog-fold">
-        <header class="one-cover">
-          <div class="one-cover-photo">
-            <img
-              src="../images/casamento.webp"
-              alt="Cobertura audiovisual de casamentos — Albas Films"
-              width="1200"
-              height="700"
-              decoding="async"
-            />
-          </div>
-          <div class="one-cover-text">
-            <p class="one-cover-eyebrow">Albas Films</p>
-            <h1 class="one-cover-title">Casamentos</h1>
-          </div>
-        </header>
+          <header class="one-cover">
+            <div class="one-cover-photo">
+              <img
+                src="../images/casamento.webp"
+                alt="Cobertura audiovisual de casamentos — Albas Films"
+                width="1200"
+                height="700"
+                decoding="async"
+              />
+            </div>
+            <div class="one-cover-text">
+              <p class="one-cover-eyebrow">Albas Films</p>
+              <h1 class="one-cover-title">Casamentos</h1>
+            </div>
+          </header>
 
-        <p class="pick-hint">Selecione o que deseja e veja o total embaixo</p>
+          <h2 class="section-label">
+            <span class="section-label-line" aria-hidden="true"></span>
+            <span class="section-label-text">Serviços principais</span>
+            <span class="section-label-line" aria-hidden="true"></span>
+          </h2>
 
-        <div class="services">
-          <button
-            type="button"
-            class="service"
-            data-item="story"
-            data-price="1490"
-            aria-pressed="false"
-            aria-label="Selecionar Storymaker"
-          >
-            <span class="service-head">
-              <h2 class="service-title">Storymaker</h2>
-              <span
-                class="info-btn"
-                role="button"
-                tabindex="0"
-                data-info="Cobertura do casamento em formato Stories: vídeos verticais e fotos pontuais com câmera profissional, postados o mais rápido possível — em até 48h para todos estarem no ar."
-                aria-label="O que é Storymaker?"
-                >?</span
-              >
-            </span>
-            <ul class="service-desc">
-              <li>Stories na vertical</li>
-              <li>Fotos pontuais com câmera</li>
-            </ul>
-            <span class="price-row">
-              <span class="pick-check" aria-hidden="true"></span>
-              <span class="service-price">R$ 1.490</span>
-            </span>
-          </button>
-        </div>
-
-        <section class="addons is-locked" id="addonsBlock" aria-labelledby="addons-title">
-          <h2 class="addons-title" id="addons-title">Aprimore os seus stories</h2>
-          <div class="addons-title-marquee" id="addonsTitleMarquee" hidden aria-hidden="true">
-            <div class="addons-title-track" id="addonsTitleTrack">
-              <span class="addons-title-group">
-                <span class="addons-title-item">Aprimore os seus stories</span>
-                <span class="addons-title-sep">·</span>
-                <span class="addons-title-item">Aprimore os seus stories</span>
-                <span class="addons-title-sep">·</span>
-                <span class="addons-title-item">Aprimore os seus stories</span>
-                <span class="addons-title-sep">·</span>
+          <div class="offer-card" id="storyCard">
+            <button
+              type="button"
+              class="offer-card-main service"
+              data-item="story"
+              data-price="1490"
+              aria-pressed="false"
+              aria-label="Selecionar Storymaker"
+            >
+              <span class="offer-card-copy">
+                <span class="offer-card-eyebrow">Cobertura em tempo real</span>
+                <span class="offer-card-title service-title">Storymaker</span>
+                <span class="offer-card-desc">
+                  Stories na vertical<br />
+                  Fotos pontuais com câmera
+                </span>
               </span>
-              <span class="addons-title-group">
-                <span class="addons-title-item">Aprimore os seus stories</span>
-                <span class="addons-title-sep">·</span>
-                <span class="addons-title-item">Aprimore os seus stories</span>
-                <span class="addons-title-sep">·</span>
-                <span class="addons-title-item">Aprimore os seus stories</span>
-                <span class="addons-title-sep">·</span>
+              <span class="offer-card-pick">
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="offer-card-price">R$ 1.490</span>
               </span>
+            </button>
+            <div class="offer-card-nested is-locked" id="storyAddons" data-requires="story">
+              <p class="offer-card-nested-title">Aprimore seu Storymaker</p>
+              <ul class="nested-list">
+                <li>
+                  <button type="button" class="addon" data-item="making" data-price="700" data-requires="story" aria-pressed="false" aria-disabled="true" aria-label="Selecionar Making Of">
+                    <span class="pick-check" aria-hidden="true"></span>
+                    <span class="addon-name">Making Of</span>
+                    <span class="addon-price">R$ 700</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="addon" data-item="festa" data-price="400" data-requires="story" aria-pressed="false" aria-disabled="true" aria-label="Selecionar Festa">
+                    <span class="pick-check" aria-hidden="true"></span>
+                    <span class="addon-name">Festa</span>
+                    <span class="addon-price">R$ 400</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="addon" data-item="drone" data-price="400" data-requires="story" aria-pressed="false" aria-disabled="true" aria-label="Selecionar Drone">
+                    <span class="pick-check" aria-hidden="true"></span>
+                    <span class="addon-name">Drone</span>
+                    <span class="addon-price">R$ 400</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="addon" data-item="teaser-vertical" data-price="899" data-requires="story" aria-pressed="false" aria-disabled="true" aria-label="Selecionar Reels">
+                    <span class="pick-check" aria-hidden="true"></span>
+                    <span class="addon-name">Reels</span>
+                    <span class="addon-price">R$ 899</span>
+                  </button>
+                </li>
+              </ul>
             </div>
           </div>
-          <ul class="addon-list">
-            <li>
-              <button type="button" class="addon" data-item="making" data-price="700" aria-pressed="false" aria-label="Selecionar Making Of" aria-disabled="true">
-                <span class="pick-check" aria-hidden="true"></span>
-                <span class="addon-label">
-                  <span class="addon-name">Making Of</span>
-                  <span
-                    class="info-btn"
-                    role="button"
-                    tabindex="0"
-                    data-info="Captação dos bastidores da preparação da noiva e do noivo antes da cerimônia."
-                    aria-label="O que é Making Of?"
-                    >?</span
-                  >
-                </span>
-                <span class="addon-price">R$ 700</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="addon" data-item="festa" data-price="400" aria-pressed="false" aria-label="Selecionar Festa" aria-disabled="true">
-                <span class="pick-check" aria-hidden="true"></span>
-                <span class="addon-label">
-                  <span class="addon-name">Festa</span>
-                  <span
-                    class="info-btn"
-                    role="button"
-                    tabindex="0"
-                    data-info="Cobertura da festa após a cerimônia: pista, brinde e momentos com os convidados."
-                    aria-label="O que é Festa?"
-                    >?</span
-                  >
-                </span>
-                <span class="addon-price">R$ 400</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="addon" data-item="drone" data-price="400" aria-pressed="false" aria-label="Selecionar Drone" aria-disabled="true">
-                <span class="pick-check" aria-hidden="true"></span>
-                <span class="addon-label">
-                  <span class="addon-name">Drone</span>
-                  <span
-                    class="info-btn"
-                    role="button"
-                    tabindex="0"
-                    data-info="Imagens aéreas do local e do grande dia, sujeitas à viabilidade de voo."
-                    aria-label="O que é Drone?"
-                    >?</span
-                  >
-                </span>
-                <span class="addon-price">R$ 400</span>
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                class="addon"
-                data-item="teaser-vertical"
-                data-price="899"
-                aria-pressed="false"
-                aria-label="Selecionar Reels · Melhores momentos Story"
-                aria-disabled="true"
-              >
-                <span class="pick-check" aria-hidden="true"></span>
-                <span class="addon-label">
-                  <span class="addon-name">Reels · Melhores momentos Story</span>
-                  <span
-                    class="info-btn"
-                    role="button"
-                    tabindex="0"
-                    data-info="Usamos os melhores takes do casamento para criar um vídeo vertical de até 1:30, pensado para redes sociais e compartilhamento rápido. Ele só pode ser feito com a contratação do Storymaker, como complemento ao serviço."
-                    aria-label="O que é Reels · Melhores momentos Story?"
-                    >?</span
-                  >
-                </span>
-                <span class="addon-price">R$ 899</span>
-              </button>
-            </li>
-          </ul>
-        </section>
 
-        <div class="extras-fold-head">
-          <h2 class="addons-title" id="extras-title">Serviços extras</h2>
-        </div>
+          <div class="offer-card" id="teaserCard">
+            <button
+              type="button"
+              class="offer-card-main service"
+              data-item="teaser-horizontal"
+              data-price="1999"
+              aria-pressed="false"
+              aria-label="Selecionar Teaser de Casamento"
+            >
+              <span class="offer-card-copy">
+                <span class="offer-card-eyebrow">Filme cinematográfico</span>
+                <span class="offer-card-title service-title">Teaser de Casamento</span>
+                <span class="offer-card-desc">
+                  Um filme horizontal para eternizar os momentos mais especiais do casamento
+                </span>
+              </span>
+              <span class="offer-card-pick">
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="offer-card-price">R$ 1.999</span>
+              </span>
+            </button>
+            <div class="offer-card-nested is-locked" id="teaserAddons" data-requires="teaser-horizontal">
+              <p class="offer-card-nested-title">Adicional</p>
+              <ul class="nested-list">
+                <li>
+                  <button type="button" class="addon" data-item="drone-teaser" data-price="400" data-requires="teaser-horizontal" aria-pressed="false" aria-disabled="true" aria-label="Selecionar Drone no teaser">
+                    <span class="pick-check" aria-hidden="true"></span>
+                    <span class="addon-name">Drone</span>
+                    <span class="addon-price">R$ 400</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <h2 class="section-label" id="complementares-title">
+            <span class="section-label-line" aria-hidden="true"></span>
+            <span class="section-label-text">Serviços complementares</span>
+            <span class="section-label-line" aria-hidden="true"></span>
+          </h2>
         </div>
 
-        <section class="addons extras" id="extrasBlock" aria-labelledby="extras-title">
-          <ul class="addon-list">
+        <section class="complementares" aria-labelledby="complementares-title">
+          <ul class="comp-list">
             <li>
-              <button
-                type="button"
-                class="addon"
-                data-item="teaser-horizontal"
-                data-price="1999"
-                data-independent="true"
-                aria-pressed="false"
-                aria-label="Selecionar Teaser horizontal do casamento"
-                aria-disabled="false"
-              >
+              <button type="button" class="addon" data-item="prewedding-video" data-price="1399" data-independent="true" aria-pressed="false" aria-label="Selecionar Pré-wedding vídeo">
                 <span class="pick-check" aria-hidden="true"></span>
-                <span class="addon-label">
-                  <span class="addon-name">Teaser horizontal do casamento</span>
-                  <span
-                    class="info-btn"
-                    role="button"
-                    tabindex="0"
-                    data-info="Um vídeo criado totalmente do zero, com mais um profissional no dia para construir esse teaser horizontal de até 1:30 com linguagem mais cinematográfica. Não precisa fechar Storymaker."
-                    aria-label="O que é Teaser horizontal do casamento?"
-                    >?</span
-                  >
-                </span>
-                <span class="addon-price">R$ 1.999</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="addon" data-item="prewedding-video" data-price="1399" data-independent="true" aria-pressed="false" aria-label="Selecionar Pré-wedding vídeo" aria-disabled="false">
-                <span class="pick-check" aria-hidden="true"></span>
-                <span class="addon-label">
-                  <span class="addon-name">Pré-wedding vídeo</span>
-                  <span
-                    class="info-btn"
-                    role="button"
-                    tabindex="0"
-                    data-info="Ensaio do casal antes do casamento em modelo teaser cinematográfico de até 1:30, no nascer ou no pôr do sol."
-                    aria-label="O que é Pré-wedding vídeo?"
-                    >?</span
-                  >
-                </span>
+                <span class="addon-name">Pré-wedding vídeo</span>
                 <span class="addon-price">R$ 1.399</span>
               </button>
             </li>
             <li>
-              <button type="button" class="addon" data-item="prewedding-foto" data-price="990" data-independent="true" aria-pressed="false" aria-label="Selecionar Pré-wedding fotos" aria-disabled="false">
+              <button type="button" class="addon" data-item="prewedding-foto" data-price="990" data-independent="true" aria-pressed="false" aria-label="Selecionar Pré-wedding fotos">
                 <span class="pick-check" aria-hidden="true"></span>
-                <span class="addon-label">
-                  <span class="addon-name">Pré-wedding fotos</span>
-                  <span
-                    class="info-btn"
-                    role="button"
-                    tabindex="0"
-                    data-info="Ensaio fotográfico do casal antes do casamento, no nascer ou no pôr do sol."
-                    aria-label="O que é Pré-wedding fotos?"
-                    >?</span
-                  >
-                </span>
+                <span class="addon-name">Pré-wedding fotos</span>
                 <span class="addon-price">R$ 990</span>
               </button>
             </li>
-            <li class="addon-combo-row">
+            <li class="comp-combo-row">
               <p class="addon-combo" id="preweddingComboHint">
                 <strong>16% off</strong> · Pré-wedding vídeo + fotos
               </p>
             </li>
             <li>
-              <button
-                type="button"
-                class="addon"
-                data-item="civil-foto"
-                data-price="690"
-                data-independent="true"
-                aria-pressed="false"
-                aria-label="Selecionar Fotos do civil"
-                aria-disabled="false"
-              >
+              <button type="button" class="addon" data-item="civil-foto" data-price="690" data-independent="true" aria-pressed="false" aria-label="Selecionar Foto civil">
                 <span class="pick-check" aria-hidden="true"></span>
-                <span class="addon-label">
-                  <span class="addon-name">Fotos do civil</span>
-                  <span
-                    class="info-btn"
-                    role="button"
-                    tabindex="0"
-                    data-info="Cobertura fotográfica da cerimônia civil."
-                    aria-label="O que é Fotos do civil?"
-                    >?</span
-                  >
-                </span>
+                <span class="addon-name">Foto civil</span>
                 <span class="addon-price">R$ 690</span>
               </button>
             </li>
             <li>
-              <button
-                type="button"
-                class="addon"
-                data-item="civil-video"
-                data-price="890"
-                data-independent="true"
-                aria-pressed="false"
-                aria-label="Selecionar Vídeo teaser do civil"
-                aria-disabled="false"
-              >
+              <button type="button" class="addon" data-item="civil-video" data-price="890" data-independent="true" aria-pressed="false" aria-label="Selecionar Vídeo teaser do civil">
                 <span class="pick-check" aria-hidden="true"></span>
-                <span class="addon-label">
-                  <span class="addon-name">Vídeo teaser do civil</span>
-                  <span
-                    class="info-btn"
-                    role="button"
-                    tabindex="0"
-                    data-info="Teaser cinematográfico da cerimônia civil."
-                    aria-label="O que é Vídeo teaser do civil?"
-                    >?</span
-                  >
-                </span>
+                <span class="addon-name">Vídeo teaser do civil</span>
                 <span class="addon-price">R$ 890</span>
               </button>
             </li>
-            <li class="addon-combo-row">
+            <li class="comp-combo-row">
               <p class="addon-combo" id="civilComboHint">
-                <strong>5% off</strong> · Fotos + vídeo teaser do civil
+                <strong>5% off</strong> · Foto + vídeo teaser do civil
               </p>
             </li>
           </ul>
@@ -340,20 +221,14 @@
             <summary class="faq-summary">Dúvidas gerais</summary>
             <div class="faq-list">
               <details class="faq-item">
-                <summary>Qual a diferença entre Reels · Melhores momentos Story e Teaser horizontal do casamento?</summary>
+                <summary>Qual a diferença entre Reels e Teaser de Casamento?</summary>
                 <p>
-                  O <strong>Reels · Melhores momentos Story ↑</strong> é mais pensado para
-                  <strong>reels</strong>: usamos os melhores takes do dia para
-                  criar um vídeo rápido, dinâmico e pronto para postar.
-                  Ele só pode ser feito com a contratação do
-                  <strong>Storymaker</strong>, como complemento ao serviço.
+                  O <strong>Reels</strong> usa os melhores takes do Storymaker para um vídeo
+                  vertical rápido, pensado para redes. Só com a contratação do Storymaker.
                 </p>
                 <p>
-                  O <strong>teaser horizontal do casamento →</strong> é mais
-                  <strong>cinema</strong>: ele é criado do zero, com uma
-                  captação mais dedicada e mais um profissional no evento para
-                  construir esse filme com mais cuidado. Diferente do Reels · Melhores momentos Story,
-                  <strong>não precisa fechar Storymaker</strong>.
+                  O <strong>Teaser de Casamento</strong> é um filme horizontal cinematográfico,
+                  criado do zero — não precisa fechar Storymaker.
                 </p>
               </details>
               <details class="faq-item">
@@ -361,68 +236,39 @@
                 <p>Com câmera profissional em todos os serviços.</p>
               </details>
               <details class="faq-item">
-                <summary>O que está incluso fechando só o pacote Storymaker, sem adicional?</summary>
+                <summary>O que está incluso no Storymaker sem adicional?</summary>
                 <p>
-                  Fechando apenas o <strong>Storymaker</strong>, está inclusa a
-                  <strong>captação com câmera profissional da cerimônia</strong>
-                  e também o <strong>ensaio dos noivos após a cerimônia</strong>.
-                </p>
-                <p>
-                  Os adicionais como <strong>Making Of</strong>,
-                  <strong>Festa</strong>, <strong>Drone</strong>,
-                  <strong>Reels · Melhores momentos Story</strong> e
-                  <strong>Teaser horizontal do casamento</strong> ficam à parte.
+                  Captação com câmera profissional da cerimônia e o ensaio dos noivos após a
+                  cerimônia. Making Of, Festa, Drone e Reels ficam à parte.
                 </p>
               </details>
               <details class="faq-item">
                 <summary>Em quanto tempo os Stories são postados?</summary>
                 <p>
-                  Postamos o mais rápido possível (geralmente no mesmo dia ou na
-                  madrugada pós-evento). Por segurança ou motivos externos, temos
-                  um prazo de até 48 horas para todos os Stories estarem
-                  postados.
+                  O mais rápido possível (geralmente no mesmo dia ou na madrugada). Prazo de até
+                  48 horas para todos estarem postados.
                 </p>
               </details>
               <details class="faq-item">
                 <summary>Dá para fechar só o Pré-wedding?</summary>
-                <p>
-                  Sim. Você pode marcar Pré-wedding vídeo, fotos ou os dois,
-                  sem precisar fechar Storymaker do dia.
-                </p>
+                <p>Sim. Vídeo, fotos ou os dois, sem precisar do Storymaker do dia.</p>
               </details>
               <details class="faq-item">
                 <summary>Tem cobrança de deslocamento?</summary>
                 <p>
-                  Somos de Curitiba, mas atendemos casamentos em todo o Brasil.
-                  Em um raio de até 30 km de Curitiba, não há cobrança de
-                  deslocamento. Acima disso, quando o deslocamento for de carro,
-                  cobramos R$ 1,20 por quilômetro rodado.
-                </p>
-                <p>
-                  Em casamentos com viagem aérea, pedimos que as passagens e a
-                  hospedagem da equipe fiquem por conta dos noivos. A equipe é,
-                  a princípio, de duas pessoas, então normalmente um quarto é
-                  suficiente.
-                </p>
-                <p>
-                  Essa é a única diferença em relação aos casamentos em Curitiba
-                  e região — e nos permite organizar a logística com
-                  tranquilidade para o grande dia de vocês.
+                  Até 30 km de Curitiba, sem cobrança. Acima disso, R$ 1,20/km de carro. Em viagem
+                  aérea, passagens e hospedagem da equipe ficam por conta dos noivos.
                 </p>
               </details>
               <details class="faq-item">
                 <summary>Como reservar a data?</summary>
-                <p>
-                  É só chamar no WhatsApp, alinhar o pacote e garantir a data
-                  com contrato e sinal. A gente te orienta em cada passo.
-                </p>
+                <p>Chame no WhatsApp, alinhe o pacote e garanta a data com contrato e sinal.</p>
               </details>
               <details class="faq-item">
                 <summary>E se chover ou o local mudar?</summary>
                 <p>
-                  Combinamos juntos um plano B com antecedência. Mudanças de
-                  local ou imprevistos do tempo são tratados com flexibilidade —
-                  o importante é garantir a cobertura do dia de vocês.
+                  Combinamos um plano B com antecedência. Imprevistos são tratados com
+                  flexibilidade para garantir a cobertura do dia.
                 </p>
               </details>
             </div>
@@ -437,17 +283,12 @@
         var CIVIL_COMBO = 1501;
         var services = Array.prototype.slice.call(document.querySelectorAll(".service"));
         var addons = Array.prototype.slice.call(document.querySelectorAll(".addon"));
+        var nestedBlocks = Array.prototype.slice.call(document.querySelectorAll(".offer-card-nested"));
         var totalEl = document.getElementById("totalValue");
         var totalWasEl = document.getElementById("totalWas");
         var preweddingComboHint = document.getElementById("preweddingComboHint");
         var civilComboHint = document.getElementById("civilComboHint");
         var waBtn = document.getElementById("waBtn");
-        var addonsBlock = document.getElementById("addonsBlock");
-        var titleStatic = document.getElementById("addons-title");
-        var titleMarquee = document.getElementById("addonsTitleMarquee");
-        var titleTrack = document.getElementById("addonsTitleTrack");
-        var titleAnim = null;
-        var titleRunning = false;
 
         function money(n) {
           return "R$ " + n.toLocaleString("pt-BR");
@@ -459,89 +300,63 @@
           });
         }
 
-        function titleLoopWidth() {
-          var group = titleTrack.querySelector(".addons-title-group");
-          return group ? group.getBoundingClientRect().width : titleTrack.scrollWidth / 2;
+        function selectedIds() {
+          return selected(services).map(function (b) {
+            return b.getAttribute("data-item");
+          });
         }
 
-        function stopTitleMarquee() {
-          if (titleAnim) {
-            titleAnim.cancel();
-            titleAnim = null;
-          }
-          titleRunning = false;
-          titleMarquee.classList.remove("is-running");
-          titleMarquee.hidden = true;
-          titleTrack.style.transform = "";
-          titleStatic.classList.remove("is-hidden");
+        function isDroneItem(id) {
+          return id === "drone" || id === "drone-teaser";
         }
 
-        function startTitleMarquee() {
-          var staticRect = titleStatic.getBoundingClientRect();
-
-          titleStatic.classList.add("is-hidden");
-          titleMarquee.hidden = false;
-          titleMarquee.classList.add("is-running");
-
-          var marqueeRect = titleMarquee.getBoundingClientRect();
-          var startX = staticRect.left - marqueeRect.left;
-          titleTrack.style.transform = "translateX(" + startX + "px)";
-
-          var loop = titleLoopWidth();
-          if (loop < 1) {
-            stopTitleMarquee();
-            return;
-          }
-
-          if (titleAnim) titleAnim.cancel();
-          titleRunning = true;
-
-          if (!titleTrack.animate) return;
-
-          var duration = Math.max(12000, (loop / 36) * 1000);
-          titleAnim = titleTrack.animate(
-            [
-              { transform: "translateX(" + startX + "px)" },
-              { transform: "translateX(" + (startX - loop) + "px)" },
-            ],
-            {
-              duration: duration,
-              iterations: Infinity,
-              easing: "linear",
-            }
-          );
+        function droneIsSelected() {
+          return addons.some(function (b) {
+            return isDroneItem(b.getAttribute("data-item")) && b.getAttribute("aria-pressed") === "true";
+          });
         }
 
-        function setAddonsEnabled(enabled) {
-          var wasLocked = addonsBlock.classList.contains("is-locked");
-          addonsBlock.classList.toggle("is-locked", !enabled);
+        function setDroneSelected(on) {
           addons.forEach(function (b) {
-            var independent = b.getAttribute("data-independent") === "true";
-            if (independent) {
-              b.setAttribute("aria-disabled", "false");
-              return;
-            }
-            b.setAttribute("aria-disabled", enabled ? "false" : "true");
-            if (!enabled) {
+            if (!isDroneItem(b.getAttribute("data-item"))) return;
+            if (b.getAttribute("aria-disabled") === "true") {
               b.setAttribute("aria-pressed", "false");
               b.classList.remove("is-selected");
+              return;
             }
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+            b.classList.toggle("is-selected", on);
           });
+        }
 
-          if (enabled && wasLocked) {
-            startTitleMarquee();
-          } else if (!enabled && !wasLocked) {
-            stopTitleMarquee();
-          } else if (!enabled) {
-            stopTitleMarquee();
-          }
+        function setNestedEnabled() {
+          var ids = selectedIds();
+          var wantDrone = droneIsSelected();
+          nestedBlocks.forEach(function (block) {
+            var req = block.getAttribute("data-requires");
+            var on = ids.indexOf(req) !== -1;
+            block.classList.toggle("is-locked", !on);
+            block.querySelectorAll(".addon").forEach(function (b) {
+              b.setAttribute("aria-disabled", on ? "false" : "true");
+              if (!on) {
+                b.setAttribute("aria-pressed", "false");
+                b.classList.remove("is-selected");
+              }
+            });
+          });
+          if (wantDrone) setDroneSelected(true);
         }
 
         function toggle(btn) {
           if (btn.getAttribute("aria-disabled") === "true") return;
+          var id = btn.getAttribute("data-item");
           var on = btn.getAttribute("aria-pressed") === "true";
-          btn.setAttribute("aria-pressed", on ? "false" : "true");
-          btn.classList.toggle("is-selected", !on);
+          if (isDroneItem(id)) {
+            setDroneSelected(!on);
+          } else {
+            btn.setAttribute("aria-pressed", on ? "false" : "true");
+            btn.classList.toggle("is-selected", !on);
+          }
           update();
         }
 
@@ -577,20 +392,22 @@
         });
 
         function update() {
-          var selServices = selected(services);
-          var hasService = selServices.length > 0;
-          setAddonsEnabled(hasService);
+          setNestedEnabled();
 
+          var selServices = selected(services);
           var selAddons = selected(addons);
-          var story = selServices.some(function (b) {
-            return b.getAttribute("data-item") === "story";
-          });
 
           var listTotal = 0;
+          var droneListed = false;
           selServices.forEach(function (b) {
             listTotal += Number(b.getAttribute("data-price"));
           });
           selAddons.forEach(function (b) {
+            var id = b.getAttribute("data-item");
+            if (isDroneItem(id)) {
+              if (droneListed) return;
+              droneListed = true;
+            }
             listTotal += Number(b.getAttribute("data-price"));
           });
 
@@ -627,7 +444,7 @@
 
           if (civilVideo && civilFoto) {
             total += CIVIL_COMBO;
-            lines.push("Fotos + vídeo teaser do civil (fechando junto)");
+            lines.push("Foto + vídeo teaser do civil (fechando junto)");
             civilComboHint.classList.add("is-active");
             skipped["civil-video"] = true;
             skipped["civil-foto"] = true;
@@ -635,9 +452,17 @@
             civilComboHint.classList.remove("is-active");
           }
 
+          var droneCharged = false;
           selAddons.forEach(function (b) {
             var id = b.getAttribute("data-item");
             if (skipped[id]) return;
+            if (isDroneItem(id)) {
+              if (droneCharged) return;
+              droneCharged = true;
+              total += Number(b.getAttribute("data-price"));
+              lines.push("Drone");
+              return;
+            }
             total += Number(b.getAttribute("data-price"));
             lines.push(b.querySelector(".addon-name").textContent.trim());
           });
@@ -679,12 +504,6 @@
           });
         });
 
-        window.addEventListener("resize", function () {
-          if (titleRunning) startTitleMarquee();
-          else stopTitleMarquee();
-        });
-
-        stopTitleMarquee();
         update();
       })();
     </script>
