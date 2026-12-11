@@ -183,25 +183,22 @@
               >
                 <span class="pick-check" aria-hidden="true"></span>
                 <span class="offer-pick-body">
-                  <span class="offer-item-head">
-                    <span class="offer-name">Hora extra</span>
-                    <span class="offer-price">R$ 100 / h</span>
-                  </span>
+                  <span class="offer-name">Hora extra</span>
                 </span>
               </button>
-              <div class="qty-controls" id="horaExtraQty" hidden>
-                <button type="button" class="qty-btn" data-qty-action="minus" aria-label="Diminuir hora extra">−</button>
-                <span class="qty-value" id="horaExtraValue">1</span>
-                <button type="button" class="qty-btn" data-qty-action="plus" aria-label="Aumentar hora extra">+</button>
+              <div class="offer-price-wrap">
+                <span class="offer-price">R$ 100 / h</span>
+                <div class="qty-controls" id="horaExtraQty" hidden>
+                  <div class="qty-stepper" role="group" aria-label="Quantidade de horas extras">
+                    <button type="button" class="qty-btn" data-qty-action="minus" aria-label="Diminuir hora extra">−</button>
+                    <span class="qty-value" id="horaExtraValue" aria-live="polite">1</span>
+                    <button type="button" class="qty-btn" data-qty-action="plus" aria-label="Aumentar hora extra">+</button>
+                  </div>
+                </div>
               </div>
             </li>
           </ul>
         </section>
-
-        <p class="one-disclaimer">
-          Valores válidos para eventos fechados em 2026 e 2027 · Cobertura de até 3 horas · Cada hora extra: R$ 100 · Há
-          cobrança de taxa de deslocamento e hospedagem para fora de Curitiba · Drone sujeito à viabilidade de voo
-        </p>
 
         <div class="total-bar" id="totalBar">
           <div class="total-copy">
@@ -216,7 +213,79 @@
             rel="noopener noreferrer"
             >Falar no WhatsApp</a
           >
+          <p class="one-disclaimer">Valores válidos para eventos fechados em 2026 e 2027 ·</p>
         </div>
+
+        <section class="faq" aria-label="Dúvidas gerais">
+          <details class="faq-block">
+            <summary class="faq-summary">Dúvidas gerais</summary>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Qual a diferença entre os três serviços?</summary>
+                <p>
+                  <strong>Fotos</strong> é a cobertura fotográfica do evento.
+                  <strong>Vídeo cinematográfico · Melhores momentos</strong> é um
+                  filme curto (até 1 minuto e 30 segundos) com linguagem de cinema.
+                  <strong>Storymaker</strong> é a cobertura vertical em Stories,
+                  com vídeos curtos e fotos postados em até 24 horas.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>Vocês gravam com câmera ou celular?</summary>
+                <p>Com câmera profissional em todos os serviços.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Quantas horas estão inclusas?</summary>
+                <p>
+                  Cada serviço inclui cobertura de até <strong>3 horas</strong>.
+                  Se precisar de mais tempo, dá para marcar
+                  <strong>Hora extra</strong> por R$ 100 cada.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>Em quanto tempo os Stories são postados?</summary>
+                <p>
+                  No Storymaker, postamos o mais rápido possível — com prazo de até
+                  <strong>24 horas</strong> para todos os Stories estarem no ar.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>Tem cobrança de deslocamento?</summary>
+                <p>
+                  Somos de Curitiba e atendemos eventos em outras cidades. Há
+                  cobrança de taxa de deslocamento e, quando necessário, hospedagem
+                  para fora de Curitiba. No WhatsApp a gente passa o valor conforme
+                  o local.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>Como reservar a data?</summary>
+                <p>
+                  É só chamar no WhatsApp, alinhar o serviço e garantir a data com
+                  contrato e sinal. A gente te orienta em cada passo.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>Quais as formas de pagamento?</summary>
+                <p>Trabalhamos com 3 formas de pagamento para facilitar a contratação:</p>
+                <p>
+                  <strong>Pagamento programado</strong> — 30% de entrada + saldo em até
+                  4x, com as parcelas começando apenas 4 meses antes do evento.
+                </p>
+                <p>
+                  <strong>Cartão de crédito</strong> — parcelamento em até 10x, com
+                  acréscimo das taxas da maquininha.
+                </p>
+                <p><strong>Pagamento à vista</strong></p>
+                <p>
+                  Em todas as opções, o pagamento precisa estar
+                  <strong>totalmente finalizado antes do evento</strong>.
+                </p>
+                <p>Qual dessas opções funciona melhor para vocês?</p>
+              </details>
+            </div>
+          </details>
+        </section>
 
         <footer class="one-foot">
           <span>Albas Films</span>
@@ -232,7 +301,7 @@
         var totalEl = document.getElementById("totalValue");
         var waBtn = document.getElementById("waBtn");
         var addonsBlock = document.getElementById("addonsBlock");
-        var horaExtraBtn = document.querySelector('[data-item="hora-extra"]');
+        var horaExtra = document.querySelector('[data-item="hora-extra"]');
         var horaExtraQty = document.getElementById("horaExtraQty");
         var horaExtraValue = document.getElementById("horaExtraValue");
 
@@ -247,17 +316,17 @@
         }
 
         function getHoraExtraQty() {
-          return Math.max(0, Number(horaExtraBtn.getAttribute("data-qty") || 0));
+          return Math.max(0, Number(horaExtra.getAttribute("data-qty") || 0));
         }
 
-        function setHoraExtraQty(n) {
+        function setHoraExtraQty(n, skipUpdate) {
           var qty = Math.max(0, Math.min(12, n));
-          horaExtraBtn.setAttribute("data-qty", String(qty));
-          horaExtraBtn.setAttribute("aria-pressed", qty > 0 ? "true" : "false");
-          horaExtraBtn.classList.toggle("is-selected", qty > 0);
+          horaExtra.setAttribute("data-qty", String(qty));
+          horaExtra.setAttribute("aria-pressed", qty > 0 ? "true" : "false");
+          horaExtra.classList.toggle("is-selected", qty > 0);
           horaExtraValue.textContent = String(Math.max(1, qty || 1));
           horaExtraQty.hidden = qty < 1;
-          update();
+          if (!skipUpdate) update();
         }
 
         function setAddonsEnabled(enabled) {
@@ -265,20 +334,20 @@
           addons.forEach(function (b) {
             b.setAttribute("aria-disabled", enabled ? "false" : "true");
             if (!enabled) {
-              if (b === horaExtraBtn) {
-                horaExtraBtn.setAttribute("data-qty", "0");
+              b.setAttribute("aria-pressed", "false");
+              b.classList.remove("is-selected");
+              if (b === horaExtra) {
+                horaExtra.setAttribute("data-qty", "0");
                 horaExtraQty.hidden = true;
                 horaExtraValue.textContent = "1";
               }
-              b.setAttribute("aria-pressed", "false");
-              b.classList.remove("is-selected");
             }
           });
         }
 
         function toggle(btn) {
           if (btn.getAttribute("aria-disabled") === "true") return;
-          if (btn === horaExtraBtn) {
+          if (btn === horaExtra) {
             if (getHoraExtraQty() > 0) setHoraExtraQty(0);
             else setHoraExtraQty(1);
             return;
@@ -302,7 +371,7 @@
           });
 
           selected(addons).forEach(function (b) {
-            if (b === horaExtraBtn) {
+            if (b === horaExtra) {
               var qty = getHoraExtraQty();
               if (qty < 1) return;
               total += Number(b.getAttribute("data-price")) * qty;
@@ -354,7 +423,10 @@
           e.stopPropagation();
           var qty = getHoraExtraQty() || 1;
           if (action === "plus") setHoraExtraQty(qty + 1);
-          if (action === "minus") setHoraExtraQty(qty - 1);
+          if (action === "minus") {
+            if (qty <= 1) setHoraExtraQty(0);
+            else setHoraExtraQty(qty - 1);
+          }
         });
 
         update();

@@ -300,49 +300,102 @@ button {
   padding: 12px 4px;
 }
 
+.offer-list--compact .offer-item-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px;
+  align-items: center;
+  gap: 12px;
+}
+
+.offer-list--compact .offer-price {
+  width: 92px;
+  text-align: center;
+}
+
 .offer-qty-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 92px;
+  align-items: start;
+  gap: 12px;
+  padding-right: 4px;
 }
 
 .offer-qty-row .offer-pick {
   min-width: 0;
+  padding-right: 0;
+}
+
+.offer-qty-row .offer-pick-body {
+  display: flex;
+  align-items: center;
+  min-height: 100%;
+}
+
+.offer-price-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 92px;
+  padding: 12px 0;
+}
+
+.offer-qty-row .offer-price {
+  width: 100%;
+  text-align: center;
 }
 
 .qty-controls {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding-right: 4px;
+  display: flex;
+  justify-content: center;
 }
 
 .qty-controls[hidden] {
   display: none !important;
 }
 
-.qty-btn {
-  width: 28px;
-  height: 28px;
+.qty-stepper {
+  display: inline-grid;
+  grid-template-columns: 24px 28px 24px;
+  align-items: stretch;
+  height: 24px;
   border: 1px solid var(--light-line);
   border-radius: 6px;
+  overflow: hidden;
   background: var(--white);
-  font-size: 16px;
+}
+
+.qty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font-size: 14px;
   line-height: 1;
   color: var(--black);
 }
 
 .qty-btn:hover {
-  border-color: var(--black);
+  background: rgba(17, 17, 16, 0.04);
 }
 
 .qty-value {
-  min-width: 1.25em;
-  text-align: center;
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-left: 1px solid var(--light-line);
+  border-right: 1px solid var(--light-line);
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
+  color: var(--black);
 }
 
 .pick-check {
@@ -377,23 +430,25 @@ button {
   transform: rotate(45deg);
 }
 
-.one-disclaimer {
-  text-align: center;
-  font-size: 8px;
-  line-height: 1.6;
-  color: var(--mid);
-  padding: 14px 20px;
-  border-top: 1px solid var(--light-line);
-}
-
 .total-bar {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  padding: 22px 20px 28px;
+  padding: 22px 20px 20px;
   border-top: 1px solid var(--light-line);
   background: var(--bg-light);
+}
+
+.total-bar .one-disclaimer {
+  text-align: center;
+  font-size: 8px;
+  line-height: 1.6;
+  color: var(--mid);
+  margin: 8px 0 0;
+  padding: 0;
+  border: none;
+  order: 3;
 }
 
 .total-copy {
@@ -434,6 +489,100 @@ button {
 
 .cta-btn:hover {
   background: var(--graphite);
+}
+
+.faq {
+  border-top: 1px solid var(--light-line);
+  padding: 0 24px 28px;
+}
+
+.faq-block {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.faq-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 4px;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--black);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid var(--black);
+  border-bottom: 1.5px solid var(--black);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  margin-top: -4px;
+}
+
+.faq-block[open] > .faq-summary::after {
+  transform: rotate(-135deg);
+  margin-top: 4px;
+}
+
+.faq-list {
+  padding: 0 4px 8px;
+}
+
+.faq-item {
+  border-top: 1px solid var(--light-line);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  font-size: 14px;
+  color: var(--graphite);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 16px;
+  line-height: 1;
+  color: var(--mid);
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary {
+  color: var(--black);
+}
+
+.faq-item[open] summary::after {
+  content: "–";
+}
+
+.faq-item p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--graphite);
 }
 
 .one-foot {
