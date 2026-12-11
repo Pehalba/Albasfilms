@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="one-page.css?v=20260311" />
+    <link rel="stylesheet" href="one-page.css?v=20260311f" />
   </head>
   <body class="one-page-body">
     <div class="deck-shell">
@@ -25,6 +25,7 @@
       </header>
 
       <article class="page single-page" aria-label="Catálogo Casamentos">
+        <div class="catalog-fold">
         <header class="one-cover">
           <div class="one-cover-photo">
             <img
@@ -76,20 +77,24 @@
 
         <section class="addons is-locked" id="addonsBlock" aria-labelledby="addons-title">
           <h2 class="addons-title" id="addons-title">Aprimore os seus stories</h2>
-          <div class="addons-title-marquee" aria-hidden="true">
-            <div class="addons-title-track">
-              <span class="addons-title-item">Aprimore os seus stories</span>
-              <span class="addons-title-sep">·</span>
-              <span class="addons-title-item">Aprimore os seus stories</span>
-              <span class="addons-title-sep">·</span>
-              <span class="addons-title-item">Aprimore os seus stories</span>
-              <span class="addons-title-sep">·</span>
-              <span class="addons-title-item">Aprimore os seus stories</span>
-              <span class="addons-title-sep">·</span>
-              <span class="addons-title-item">Aprimore os seus stories</span>
-              <span class="addons-title-sep">·</span>
-              <span class="addons-title-item">Aprimore os seus stories</span>
-              <span class="addons-title-sep">·</span>
+          <div class="addons-title-marquee" id="addonsTitleMarquee" hidden aria-hidden="true">
+            <div class="addons-title-track" id="addonsTitleTrack">
+              <span class="addons-title-group">
+                <span class="addons-title-item">Aprimore os seus stories</span>
+                <span class="addons-title-sep">·</span>
+                <span class="addons-title-item">Aprimore os seus stories</span>
+                <span class="addons-title-sep">·</span>
+                <span class="addons-title-item">Aprimore os seus stories</span>
+                <span class="addons-title-sep">·</span>
+              </span>
+              <span class="addons-title-group">
+                <span class="addons-title-item">Aprimore os seus stories</span>
+                <span class="addons-title-sep">·</span>
+                <span class="addons-title-item">Aprimore os seus stories</span>
+                <span class="addons-title-sep">·</span>
+                <span class="addons-title-item">Aprimore os seus stories</span>
+                <span class="addons-title-sep">·</span>
+              </span>
             </div>
           </div>
           <ul class="addon-list">
@@ -172,8 +177,12 @@
           </ul>
         </section>
 
-        <section class="addons extras" id="extrasBlock" aria-labelledby="extras-title">
+        <div class="extras-fold-head">
           <h2 class="addons-title" id="extras-title">Serviços extras</h2>
+        </div>
+        </div>
+
+        <section class="addons extras" id="extrasBlock" aria-labelledby="extras-title">
           <ul class="addon-list">
             <li>
               <button
@@ -434,6 +443,11 @@
         var civilComboHint = document.getElementById("civilComboHint");
         var waBtn = document.getElementById("waBtn");
         var addonsBlock = document.getElementById("addonsBlock");
+        var titleStatic = document.getElementById("addons-title");
+        var titleMarquee = document.getElementById("addonsTitleMarquee");
+        var titleTrack = document.getElementById("addonsTitleTrack");
+        var titleAnim = null;
+        var titleRunning = false;
 
         function money(n) {
           return "R$ " + n.toLocaleString("pt-BR");
@@ -445,7 +459,61 @@
           });
         }
 
+        function titleLoopWidth() {
+          var group = titleTrack.querySelector(".addons-title-group");
+          return group ? group.getBoundingClientRect().width : titleTrack.scrollWidth / 2;
+        }
+
+        function stopTitleMarquee() {
+          if (titleAnim) {
+            titleAnim.cancel();
+            titleAnim = null;
+          }
+          titleRunning = false;
+          titleMarquee.classList.remove("is-running");
+          titleMarquee.hidden = true;
+          titleTrack.style.transform = "";
+          titleStatic.classList.remove("is-hidden");
+        }
+
+        function startTitleMarquee() {
+          var staticRect = titleStatic.getBoundingClientRect();
+
+          titleStatic.classList.add("is-hidden");
+          titleMarquee.hidden = false;
+          titleMarquee.classList.add("is-running");
+
+          var marqueeRect = titleMarquee.getBoundingClientRect();
+          var startX = staticRect.left - marqueeRect.left;
+          titleTrack.style.transform = "translateX(" + startX + "px)";
+
+          var loop = titleLoopWidth();
+          if (loop < 1) {
+            stopTitleMarquee();
+            return;
+          }
+
+          if (titleAnim) titleAnim.cancel();
+          titleRunning = true;
+
+          if (!titleTrack.animate) return;
+
+          var duration = Math.max(12000, (loop / 36) * 1000);
+          titleAnim = titleTrack.animate(
+            [
+              { transform: "translateX(" + startX + "px)" },
+              { transform: "translateX(" + (startX - loop) + "px)" },
+            ],
+            {
+              duration: duration,
+              iterations: Infinity,
+              easing: "linear",
+            }
+          );
+        }
+
         function setAddonsEnabled(enabled) {
+          var wasLocked = addonsBlock.classList.contains("is-locked");
           addonsBlock.classList.toggle("is-locked", !enabled);
           addons.forEach(function (b) {
             var independent = b.getAttribute("data-independent") === "true";
@@ -459,6 +527,14 @@
               b.classList.remove("is-selected");
             }
           });
+
+          if (enabled && wasLocked) {
+            startTitleMarquee();
+          } else if (!enabled && !wasLocked) {
+            stopTitleMarquee();
+          } else if (!enabled) {
+            stopTitleMarquee();
+          }
         }
 
         function toggle(btn) {
@@ -603,6 +679,12 @@
           });
         });
 
+        window.addEventListener("resize", function () {
+          if (titleRunning) startTitleMarquee();
+          else stopTitleMarquee();
+        });
+
+        stopTitleMarquee();
         update();
       })();
     </script>
