@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex,nofollow,noarchive" />
-    <title>Catálogo Albas | Eventos 2026</title>
+    <title>Catálogo Albas | Eventos 2026 – 2027</title>
     <link rel="icon" href="../assets/favicon-af.png" type="image/png" sizes="any" />
     <link rel="apple-touch-icon" href="../assets/favicon-af.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,81 +47,170 @@
           <div class="one-cover-text">
             <p class="one-cover-eyebrow">Albas Films</p>
             <h1 class="one-cover-title">Catálogo</h1>
-            <p class="one-cover-year">2026</p>
+            <p class="one-cover-year">2026 – 2027</p>
             <p class="one-cover-brand">Eventos</p>
           </div>
         </header>
 
+        <p class="pick-hint">Marque os serviços e adicionais para montar o orçamento.</p>
+
         <section class="offer-block" aria-labelledby="servicos-title">
           <h2 class="offer-title" id="servicos-title">Serviços</h2>
           <ul class="offer-list">
-            <li class="offer-item">
-              <div class="offer-item-head">
-                <h3 class="offer-name">Fotos</h3>
-                <span class="offer-price">R$ 699</span>
-              </div>
-              <ul class="offer-desc">
-                <li>Cobertura fotográfica do evento · até 3 horas</li>
-                <li>Entrega das melhores imagens</li>
-              </ul>
+            <li>
+              <button
+                type="button"
+                class="offer-pick service"
+                data-item="fotos"
+                data-price="799"
+                aria-pressed="false"
+                aria-label="Selecionar Fotos"
+              >
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="offer-pick-body">
+                  <span class="offer-item-head">
+                    <span class="offer-name">Fotos</span>
+                    <span class="offer-price">R$ 799</span>
+                  </span>
+                  <ul class="offer-desc">
+                    <li>2 profissionais · até 3 horas</li>
+                    <li>Cobertura fotográfica do evento</li>
+                    <li>Entrega das melhores imagens</li>
+                  </ul>
+                </span>
+              </button>
             </li>
-            <li class="offer-item">
-              <div class="offer-item-head">
-                <h3 class="offer-name">Vídeo cinematográfico · Melhores momentos</h3>
-                <span class="offer-price">R$ 1.999</span>
-              </div>
-              <ul class="offer-desc">
-                <li>Filme de até 1:30 com linguagem cinematográfica</li>
-                <li>Captação dedicada no evento · até 3 horas</li>
-              </ul>
+            <li>
+              <button
+                type="button"
+                class="offer-pick service"
+                data-item="video-cinematografico"
+                data-price="1999"
+                aria-pressed="false"
+                aria-label="Selecionar Vídeo cinematográfico Melhores momentos"
+              >
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="offer-pick-body">
+                  <span class="offer-item-head">
+                    <span class="offer-name">Vídeo cinematográfico · Melhores momentos</span>
+                    <span class="offer-price">R$ 1.999</span>
+                  </span>
+                  <ul class="offer-desc">
+                    <li>2 profissionais · até 3 horas</li>
+                    <li>Filme de até 1:30 com linguagem cinematográfica</li>
+                    <li>Captação dedicada no evento</li>
+                  </ul>
+                </span>
+              </button>
             </li>
-            <li class="offer-item">
-              <div class="offer-item-head">
-                <h3 class="offer-name">Storymaker</h3>
-                <span class="offer-price">R$ 1.490</span>
-              </div>
-              <ul class="offer-desc">
-                <li>2 profissionais · até 3 horas de captação</li>
-                <li>Cobertura vertical em formato Stories</li>
-                <li>Vídeos curtos e fotos postados em até 48h</li>
-              </ul>
+            <li>
+              <button
+                type="button"
+                class="offer-pick service"
+                data-item="storymaker"
+                data-price="1490"
+                aria-pressed="false"
+                aria-label="Selecionar Storymaker"
+              >
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="offer-pick-body">
+                  <span class="offer-item-head">
+                    <span class="offer-name">Storymaker</span>
+                    <span class="offer-price">R$ 1.490</span>
+                  </span>
+                  <ul class="offer-desc">
+                    <li>2 profissionais · até 3 horas de captação</li>
+                    <li>Cobertura vertical em formato Stories</li>
+                    <li>Vídeos curtos e fotos postados em até 24 horas</li>
+                  </ul>
+                </span>
+              </button>
             </li>
           </ul>
         </section>
 
-        <section class="offer-block offer-block--extras" aria-labelledby="opcionais-title">
-          <h2 class="offer-title" id="opcionais-title">Opcionais</h2>
+        <section class="offer-block offer-block--extras is-locked" id="addonsBlock" aria-labelledby="adicionais-title">
+          <h2 class="offer-title" id="adicionais-title">Adicionais</h2>
           <ul class="offer-list offer-list--compact">
-            <li class="offer-item offer-item--compact">
-              <div class="offer-item-head">
-                <h3 class="offer-name">Hora extra</h3>
-                <span class="offer-price">R$ 100</span>
-              </div>
+            <li>
+              <button
+                type="button"
+                class="offer-pick addon"
+                data-item="montagem"
+                data-price="400"
+                aria-pressed="false"
+                aria-disabled="true"
+                aria-label="Selecionar Montagem / Abertura"
+              >
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="offer-pick-body">
+                  <span class="offer-item-head">
+                    <span class="offer-name">Montagem / Abertura</span>
+                    <span class="offer-price">R$ 400</span>
+                  </span>
+                </span>
+              </button>
             </li>
-            <li class="offer-item offer-item--compact">
-              <div class="offer-item-head">
-                <h3 class="offer-name">Montagem / Abertura</h3>
-                <span class="offer-price">R$ 400</span>
-              </div>
+            <li>
+              <button
+                type="button"
+                class="offer-pick addon"
+                data-item="drone"
+                data-price="400"
+                aria-pressed="false"
+                aria-disabled="true"
+                aria-label="Selecionar Drone"
+              >
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="offer-pick-body">
+                  <span class="offer-item-head">
+                    <span class="offer-name">Drone</span>
+                    <span class="offer-price">R$ 400</span>
+                  </span>
+                </span>
+              </button>
             </li>
-            <li class="offer-item offer-item--compact">
-              <div class="offer-item-head">
-                <h3 class="offer-name">Drone</h3>
-                <span class="offer-price">R$ 400</span>
+            <li class="offer-qty-row">
+              <button
+                type="button"
+                class="offer-pick addon"
+                data-item="hora-extra"
+                data-price="100"
+                data-qty="0"
+                aria-pressed="false"
+                aria-disabled="true"
+                aria-label="Selecionar Hora extra"
+              >
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="offer-pick-body">
+                  <span class="offer-item-head">
+                    <span class="offer-name">Hora extra</span>
+                    <span class="offer-price">R$ 100 / h</span>
+                  </span>
+                </span>
+              </button>
+              <div class="qty-controls" id="horaExtraQty" hidden>
+                <button type="button" class="qty-btn" data-qty-action="minus" aria-label="Diminuir hora extra">−</button>
+                <span class="qty-value" id="horaExtraValue">1</span>
+                <button type="button" class="qty-btn" data-qty-action="plus" aria-label="Aumentar hora extra">+</button>
               </div>
             </li>
           </ul>
         </section>
 
         <p class="one-disclaimer">
-          Valores válidos para eventos fechados em 2026 · Cobertura de até 3 horas · Cada hora extra: R$ 100 · Há
+          Valores válidos para eventos fechados em 2026 e 2027 · Cobertura de até 3 horas · Cada hora extra: R$ 100 · Há
           cobrança de taxa de deslocamento e hospedagem para fora de Curitiba · Drone sujeito à viabilidade de voo
         </p>
 
-        <div class="one-cta">
-          <p class="one-cta-text">Dúvidas ou reserva de data? Fale com a gente no WhatsApp.</p>
+        <div class="total-bar" id="totalBar">
+          <div class="total-copy">
+            <span class="total-label">Total</span>
+            <strong class="total-value"><span id="totalValue">R$ 0</span></strong>
+          </div>
           <a
             class="cta-btn"
+            id="waBtn"
             href="https://wa.me/5541996162793?text=J%C3%A1%20analisei%20o%20cat%C3%A1logo%20de%20eventos"
             target="_blank"
             rel="noopener noreferrer"
@@ -135,5 +224,141 @@
         </footer>
       </article>
     </div>
+
+    <script>
+      (function () {
+        var services = Array.prototype.slice.call(document.querySelectorAll(".service"));
+        var addons = Array.prototype.slice.call(document.querySelectorAll(".addon"));
+        var totalEl = document.getElementById("totalValue");
+        var waBtn = document.getElementById("waBtn");
+        var addonsBlock = document.getElementById("addonsBlock");
+        var horaExtraBtn = document.querySelector('[data-item="hora-extra"]');
+        var horaExtraQty = document.getElementById("horaExtraQty");
+        var horaExtraValue = document.getElementById("horaExtraValue");
+
+        function money(n) {
+          return "R$ " + n.toLocaleString("pt-BR");
+        }
+
+        function selected(btns) {
+          return btns.filter(function (b) {
+            return b.getAttribute("aria-pressed") === "true";
+          });
+        }
+
+        function getHoraExtraQty() {
+          return Math.max(0, Number(horaExtraBtn.getAttribute("data-qty") || 0));
+        }
+
+        function setHoraExtraQty(n) {
+          var qty = Math.max(0, Math.min(12, n));
+          horaExtraBtn.setAttribute("data-qty", String(qty));
+          horaExtraBtn.setAttribute("aria-pressed", qty > 0 ? "true" : "false");
+          horaExtraBtn.classList.toggle("is-selected", qty > 0);
+          horaExtraValue.textContent = String(Math.max(1, qty || 1));
+          horaExtraQty.hidden = qty < 1;
+          update();
+        }
+
+        function setAddonsEnabled(enabled) {
+          addonsBlock.classList.toggle("is-locked", !enabled);
+          addons.forEach(function (b) {
+            b.setAttribute("aria-disabled", enabled ? "false" : "true");
+            if (!enabled) {
+              if (b === horaExtraBtn) {
+                horaExtraBtn.setAttribute("data-qty", "0");
+                horaExtraQty.hidden = true;
+                horaExtraValue.textContent = "1";
+              }
+              b.setAttribute("aria-pressed", "false");
+              b.classList.remove("is-selected");
+            }
+          });
+        }
+
+        function toggle(btn) {
+          if (btn.getAttribute("aria-disabled") === "true") return;
+          if (btn === horaExtraBtn) {
+            if (getHoraExtraQty() > 0) setHoraExtraQty(0);
+            else setHoraExtraQty(1);
+            return;
+          }
+          var on = btn.getAttribute("aria-pressed") === "true";
+          btn.setAttribute("aria-pressed", on ? "false" : "true");
+          btn.classList.toggle("is-selected", !on);
+          update();
+        }
+
+        function update() {
+          var selServices = selected(services);
+          setAddonsEnabled(selServices.length > 0);
+
+          var total = 0;
+          var lines = [];
+
+          selServices.forEach(function (b) {
+            total += Number(b.getAttribute("data-price"));
+            lines.push(b.querySelector(".offer-name").textContent.trim());
+          });
+
+          selected(addons).forEach(function (b) {
+            if (b === horaExtraBtn) {
+              var qty = getHoraExtraQty();
+              if (qty < 1) return;
+              total += Number(b.getAttribute("data-price")) * qty;
+              lines.push(
+                qty === 1 ? "Hora extra (1h)" : "Hora extra (" + qty + "h)"
+              );
+              return;
+            }
+            total += Number(b.getAttribute("data-price"));
+            lines.push(b.querySelector(".offer-name").textContent.trim());
+          });
+
+          totalEl.textContent = money(total);
+
+          var baseWa = "https://wa.me/5541996162793?text=";
+          if (!lines.length) {
+            waBtn.href = baseWa + "J%C3%A1%20analisei%20o%20cat%C3%A1logo%20de%20eventos";
+          } else {
+            waBtn.href =
+              baseWa +
+              encodeURIComponent(
+                "Olá! Analisei o catálogo de eventos e tenho interesse em:\n\n" +
+                  lines
+                    .map(function (l) {
+                      return "• " + l;
+                    })
+                    .join("\n") +
+                  "\n\nTotal estimado: " +
+                  money(total)
+              );
+          }
+        }
+
+        services.forEach(function (b) {
+          b.addEventListener("click", function () {
+            toggle(b);
+          });
+        });
+        addons.forEach(function (b) {
+          b.addEventListener("click", function () {
+            toggle(b);
+          });
+        });
+
+        horaExtraQty.addEventListener("click", function (e) {
+          var action = e.target.getAttribute("data-qty-action");
+          if (!action) return;
+          e.preventDefault();
+          e.stopPropagation();
+          var qty = getHoraExtraQty() || 1;
+          if (action === "plus") setHoraExtraQty(qty + 1);
+          if (action === "minus") setHoraExtraQty(qty - 1);
+        });
+
+        update();
+      })();
+    </script>
   </body>
 </html>
