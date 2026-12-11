@@ -224,6 +224,63 @@
                 <strong>16% off</strong> · Pré-wedding vídeo + fotos
               </p>
             </li>
+            <li>
+              <button
+                type="button"
+                class="addon"
+                data-item="civil-foto"
+                data-price="690"
+                data-independent="true"
+                aria-pressed="false"
+                aria-label="Selecionar Fotos do civil"
+                aria-disabled="false"
+              >
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="addon-label">
+                  <span class="addon-name">Fotos do civil</span>
+                  <span
+                    class="info-btn"
+                    role="button"
+                    tabindex="0"
+                    data-info="Cobertura fotográfica da cerimônia civil."
+                    aria-label="O que é Fotos do civil?"
+                    >?</span
+                  >
+                </span>
+                <span class="addon-price">R$ 690</span>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="addon"
+                data-item="civil-video"
+                data-price="890"
+                data-independent="true"
+                aria-pressed="false"
+                aria-label="Selecionar Vídeo teaser do civil"
+                aria-disabled="false"
+              >
+                <span class="pick-check" aria-hidden="true"></span>
+                <span class="addon-label">
+                  <span class="addon-name">Vídeo teaser do civil</span>
+                  <span
+                    class="info-btn"
+                    role="button"
+                    tabindex="0"
+                    data-info="Teaser cinematográfico da cerimônia civil."
+                    aria-label="O que é Vídeo teaser do civil?"
+                    >?</span
+                  >
+                </span>
+                <span class="addon-price">R$ 890</span>
+              </button>
+            </li>
+            <li class="addon-combo-row">
+              <p class="addon-combo" id="civilComboHint">
+                <strong>5% off</strong> · Fotos + vídeo teaser do civil
+              </p>
+            </li>
           </ul>
         </section>
 
@@ -352,11 +409,13 @@
     <script>
       (function () {
         var PREWEDDING_COMBO = 2000;
+        var CIVIL_COMBO = 1501;
         var services = Array.prototype.slice.call(document.querySelectorAll(".service"));
         var addons = Array.prototype.slice.call(document.querySelectorAll(".addon"));
         var totalEl = document.getElementById("totalValue");
         var totalWasEl = document.getElementById("totalWas");
         var preweddingComboHint = document.getElementById("preweddingComboHint");
+        var civilComboHint = document.getElementById("civilComboHint");
         var waBtn = document.getElementById("waBtn");
         var addonsBlock = document.getElementById("addonsBlock");
 
@@ -456,24 +515,40 @@
           var preFoto = selAddons.some(function (b) {
             return b.getAttribute("data-item") === "prewedding-foto";
           });
+          var civilVideo = selAddons.some(function (b) {
+            return b.getAttribute("data-item") === "civil-video";
+          });
+          var civilFoto = selAddons.some(function (b) {
+            return b.getAttribute("data-item") === "civil-foto";
+          });
 
+          var skipped = {};
           if (preVideo && preFoto) {
             total += PREWEDDING_COMBO;
             lines.push("Pré-wedding vídeo + fotos (fechando junto)");
             preweddingComboHint.classList.add("is-active");
-            selAddons.forEach(function (b) {
-              var id = b.getAttribute("data-item");
-              if (id === "prewedding-video" || id === "prewedding-foto") return;
-              total += Number(b.getAttribute("data-price"));
-              lines.push(b.querySelector(".addon-name").textContent.trim());
-            });
+            skipped["prewedding-video"] = true;
+            skipped["prewedding-foto"] = true;
           } else {
             preweddingComboHint.classList.remove("is-active");
-            selAddons.forEach(function (b) {
-              total += Number(b.getAttribute("data-price"));
-              lines.push(b.querySelector(".addon-name").textContent.trim());
-            });
           }
+
+          if (civilVideo && civilFoto) {
+            total += CIVIL_COMBO;
+            lines.push("Fotos + vídeo teaser do civil (fechando junto)");
+            civilComboHint.classList.add("is-active");
+            skipped["civil-video"] = true;
+            skipped["civil-foto"] = true;
+          } else {
+            civilComboHint.classList.remove("is-active");
+          }
+
+          selAddons.forEach(function (b) {
+            var id = b.getAttribute("data-item");
+            if (skipped[id]) return;
+            total += Number(b.getAttribute("data-price"));
+            lines.push(b.querySelector(".addon-name").textContent.trim());
+          });
 
           totalEl.textContent = money(total);
           if (listTotal > total) {
