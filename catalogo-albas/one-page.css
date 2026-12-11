@@ -180,11 +180,11 @@ button {
 }
 
 .offer-card-main:hover {
-  background: rgba(236, 234, 232, 0.35);
+  background: rgba(236, 234, 232, 0.25);
 }
 
 .offer-card-main.is-selected {
-  background: rgba(236, 234, 232, 0.55);
+  background: transparent;
 }
 
 .offer-card-copy {
@@ -201,12 +201,47 @@ button {
   color: var(--mid);
 }
 
+.offer-card-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .offer-card-title {
   font-family: var(--serif);
   font-size: clamp(26px, 6vw, 32px);
   font-weight: 300;
   line-height: 1.1;
   color: var(--black);
+}
+
+.info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #b8b5b1;
+  border-radius: 50%;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--mid);
+  cursor: help;
+  flex-shrink: 0;
+  background: var(--card);
+}
+
+.info-btn:hover {
+  border-color: var(--black);
+  color: var(--black);
+}
+
+.addon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  justify-self: start;
 }
 
 .offer-card-desc {
@@ -235,9 +270,10 @@ button {
 }
 
 .offer-card-nested {
-  margin: 0 12px 12px;
+  margin: 0 14px 14px;
   padding: 12px 12px 6px;
   background: var(--nested);
+  border: 1px solid var(--light-line);
   border-radius: 12px;
   transition: opacity 0.2s ease;
 }
@@ -596,16 +632,6 @@ button {
     border-left: none;
     border-right: none;
     box-shadow: none;
-  }
-
-  .catalog-fold {
-    min-height: calc(100svh - 40px);
-    display: flex;
-    flex-direction: column;
-  }
-
-  .catalog-fold .section-label:last-of-type {
-    margin-top: auto;
   }
 
   .one-cover {
