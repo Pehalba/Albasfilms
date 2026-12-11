@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="one-page.css?v=20260311q" />
+    <link rel="stylesheet" href="one-page.css?v=20260312c" />
   </head>
   <body class="one-page-body">
     <div class="deck-shell">
@@ -57,7 +57,7 @@
               aria-label="Selecionar Storymaker"
             >
               <span class="offer-card-copy">
-                <span class="offer-card-eyebrow">Cobertura em tempo real</span>
+                <span class="offer-card-eyebrow">Cobertura cinematográfica</span>
                 <span class="offer-card-title-row">
                   <span class="offer-card-title service-title">Storymaker</span>
                   <span
@@ -293,7 +293,7 @@
                 <strong>16% off</strong> · Pré-wedding vídeo + fotos
               </p>
             </li>
-            <li>
+            <li class="comp-group-break">
               <button type="button" class="addon" data-item="civil-foto" data-price="690" data-independent="true" aria-pressed="false" aria-label="Selecionar Foto civil">
                 <span class="pick-check" aria-hidden="true"></span>
                 <span class="addon-label">
@@ -596,9 +596,46 @@
           syncNestedMarquees();
         }
 
+        function syncMainCheckboxPulse() {
+          var ids = selectedIds();
+          [
+            { id: "story", el: document.getElementById("storyCard") },
+            { id: "teaser-horizontal", el: document.getElementById("teaserCard") },
+          ].forEach(function (item) {
+            if (!item.el) return;
+            var check = item.el.querySelector(".offer-card-main .pick-check");
+            if (!check) return;
+            if (ids.indexOf(item.id) !== -1) {
+              check.classList.remove("needs-select", "needs-select-alert");
+            } else {
+              check.classList.add("needs-select");
+            }
+          });
+        }
+
+        function alertMainCheckbox(req) {
+          var card =
+            req === "story"
+              ? document.getElementById("storyCard")
+              : req === "teaser-horizontal"
+                ? document.getElementById("teaserCard")
+                : null;
+          if (!card) return;
+          var main = card.querySelector(".offer-card-main");
+          var check = main && main.querySelector(".pick-check");
+          if (!check || main.classList.contains("is-selected")) return;
+          check.classList.add("needs-select", "needs-select-alert");
+        }
+
         function toggle(btn) {
-          if (btn.getAttribute("aria-disabled") === "true") return;
+          if (btn.classList.contains("is-included-preview")) return;
           if (btn.classList.contains("is-included")) return;
+
+          if (btn.getAttribute("aria-disabled") === "true") {
+            var req = btn.getAttribute("data-requires");
+            if (req) alertMainCheckbox(req);
+            return;
+          }
 
           var id = btn.getAttribute("data-item");
           var group = sharedGroup(id);
@@ -648,6 +685,7 @@
 
         function update() {
           setNestedEnabled();
+          syncMainCheckboxPulse();
 
           var selServices = selected(services);
           var selAddons = selected(addons);

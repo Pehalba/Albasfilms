@@ -167,7 +167,7 @@ button {
   background: var(--card);
   border: 1px solid var(--light-line);
   border-radius: var(--radius-card);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .offer-card-main {
@@ -260,6 +260,7 @@ button {
   padding-left: 14px;
   border-left: 1px solid var(--light-line);
   min-width: 88px;
+  overflow: visible;
 }
 
 .offer-card-price {
@@ -363,7 +364,7 @@ button {
 }
 
 .addon[aria-disabled="true"] {
-  cursor: default;
+  cursor: pointer;
 }
 
 .addon.is-selected {
@@ -469,6 +470,44 @@ button {
   background: transparent;
 }
 
+.offer-card-main .pick-check.needs-select {
+  animation: check-needs-select 1.6s ease-in-out infinite;
+}
+
+@keyframes check-needs-select {
+  0%,
+  100% {
+    border-color: #b8b5b1;
+    box-shadow: 0 0 0 0 rgba(45, 42, 38, 0.12);
+  }
+  50% {
+    border-color: var(--black);
+    box-shadow: 0 0 0 3px rgba(45, 42, 38, 0.1);
+  }
+}
+
+.offer-card-main .pick-check.needs-select-alert {
+  border: 2px solid #e11d2e;
+  background: rgba(225, 29, 46, 0.12);
+  animation: check-needs-select-alert 0.85s ease-in-out infinite;
+}
+
+@keyframes check-needs-select-alert {
+  0%,
+  100% {
+    border-color: #e11d2e;
+    background: rgba(225, 29, 46, 0.1);
+    box-shadow: 0 0 0 0 rgba(225, 29, 46, 0.55);
+    transform: scale(1);
+  }
+  50% {
+    border-color: #b50f1c;
+    background: rgba(225, 29, 46, 0.28);
+    box-shadow: 0 0 0 5px rgba(225, 29, 46, 0.35);
+    transform: scale(1.2);
+  }
+}
+
 .offer-card-main.is-selected .pick-check,
 .addon.is-selected .pick-check {
   border-color: var(--black);
@@ -499,19 +538,13 @@ button {
 }
 
 .comp-list > li {
-  border-bottom: 1px solid var(--light-line);
-}
-
-.comp-list > li:last-child {
   border-bottom: none;
 }
 
-.comp-combo-row {
-  border-bottom: none !important;
-}
-
-.comp-list li:has(+ .comp-combo-row) {
-  border-bottom: none;
+.comp-list > li.comp-group-break {
+  border-top: 1px solid var(--light-line);
+  margin-top: 6px;
+  padding-top: 6px;
 }
 
 .addon-combo {
