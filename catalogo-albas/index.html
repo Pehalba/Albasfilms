@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="one-page.css?v=20260312d" />
+    <link rel="stylesheet" href="one-page.css?v=20260312e" />
   </head>
   <body class="one-page-body">
     <div class="deck-shell">
@@ -330,14 +330,23 @@
         </div>
 
         <div class="total-bar" id="totalBar">
+          <div class="cart-sheet" id="cartSheet" hidden>
+            <div class="cart-sheet-head">
+              <span class="cart-sheet-title">Itens selecionados</span>
+              <button type="button" class="cart-sheet-close" id="cartClose" aria-label="Fechar itens">×</button>
+            </div>
+            <ul class="cart-sheet-list" id="cartList">
+              <li class="cart-empty">Nenhum item selecionado</li>
+            </ul>
+          </div>
           <div class="total-bar-inner">
-            <div class="total-copy">
-              <span class="total-label">Total</span>
+            <button type="button" class="total-copy" id="cartToggle" aria-expanded="false" aria-controls="cartSheet">
+              <span class="total-label">Total · Ver itens</span>
               <strong class="total-value">
                 <s class="total-was" id="totalWas" hidden></s>
                 <span id="totalValue">R$ 0</span>
               </strong>
-            </div>
+            </button>
             <a
               class="cta-btn"
               id="waBtn"
@@ -429,6 +438,41 @@
         var preweddingComboHint = document.getElementById("preweddingComboHint");
         var civilComboHint = document.getElementById("civilComboHint");
         var waBtn = document.getElementById("waBtn");
+        var cartSheet = document.getElementById("cartSheet");
+        var cartList = document.getElementById("cartList");
+        var cartToggle = document.getElementById("cartToggle");
+        var cartClose = document.getElementById("cartClose");
+
+        function setCartOpen(open) {
+          cartSheet.hidden = !open;
+          cartToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+
+        function renderCart(lines) {
+          cartList.innerHTML = "";
+          if (!lines.length) {
+            var empty = document.createElement("li");
+            empty.className = "cart-empty";
+            empty.textContent = "Nenhum item selecionado";
+            cartList.appendChild(empty);
+            return;
+          }
+          lines.forEach(function (line) {
+            var li = document.createElement("li");
+            li.textContent = line;
+            cartList.appendChild(li);
+          });
+        }
+
+        cartToggle.addEventListener("click", function () {
+          setCartOpen(cartSheet.hidden);
+        });
+        cartClose.addEventListener("click", function () {
+          setCartOpen(false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !cartSheet.hidden) setCartOpen(false);
+        });
 
         function money(n) {
           return "R$ " + n.toLocaleString("pt-BR");
@@ -711,10 +755,50 @@
 
           var total = 0;
           var lines = [];
+          var ids = selectedIds();
+          var hasStory = ids.indexOf("story") !== -1;
+          var hasTeaser = ids.indexOf("teaser-horizontal") !== -1;
+
           selServices.forEach(function (b) {
             total += Number(b.getAttribute("data-price"));
-            lines.push(b.querySelector(".service-title").textContent.trim());
           });
+
+          function addonLabel(btn) {
+            return btn.querySelector(".addon-name").textContent.trim();
+          }
+
+          function serviceLine(title, extras) {
+            if (!extras.length) return title;
+            return title + " com adicional de " + extras.join(", ");
+          }
+
+          var storyExtras = [];
+          var teaserExtras = [];
+
+          Object.keys(sharedState).forEach(function (group) {
+            if (!sharedState[group]) return;
+            total += SHARED[group].price;
+            var name = SHARED[group].name;
+            if (hasStory) storyExtras.push(name);
+            if (hasTeaser) {
+              teaserExtras.push(hasStory ? name + " (incluso)" : name);
+            }
+          });
+
+          selAddons.forEach(function (b) {
+            var id = b.getAttribute("data-item");
+            if (sharedGroup(id)) return;
+            if (b.getAttribute("data-requires") === "story") {
+              storyExtras.push(addonLabel(b));
+              total += Number(b.getAttribute("data-price"));
+            } else if (b.getAttribute("data-requires") === "teaser-horizontal") {
+              teaserExtras.push(addonLabel(b));
+              total += Number(b.getAttribute("data-price"));
+            }
+          });
+
+          if (hasStory) lines.push(serviceLine("Storymaker", storyExtras));
+          if (hasTeaser) lines.push(serviceLine("Teaser de Casamento", teaserExtras));
 
           var preVideo = selAddons.some(function (b) {
             return b.getAttribute("data-item") === "prewedding-video";
@@ -750,17 +834,11 @@
             civilComboHint.classList.remove("is-active");
           }
 
-          Object.keys(sharedState).forEach(function (group) {
-            if (!sharedState[group]) return;
-            total += SHARED[group].price;
-            lines.push(SHARED[group].name);
-          });
-
           selAddons.forEach(function (b) {
             var id = b.getAttribute("data-item");
-            if (skipped[id] || sharedGroup(id)) return;
+            if (skipped[id] || sharedGroup(id) || b.getAttribute("data-requires")) return;
             total += Number(b.getAttribute("data-price"));
-            lines.push(b.querySelector(".addon-name").textContent.trim());
+            lines.push(addonLabel(b));
           });
 
           totalEl.textContent = money(total);
@@ -771,6 +849,8 @@
             totalWasEl.hidden = true;
             totalWasEl.textContent = "";
           }
+
+          renderCart(lines);
 
           var baseWa = "https://wa.me/5541996162793?text=";
           if (!lines.length) {
