@@ -438,7 +438,7 @@ button {
   background: transparent;
 }
 
-.addon.is-included .pick-check::after {
+.addon.is-included:not(.is-included-preview) .pick-check::after {
   content: "";
   position: absolute;
   left: 4px;
@@ -448,6 +448,15 @@ button {
   border: solid var(--mid);
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg);
+}
+
+.addon.is-included-preview .pick-check {
+  background: transparent;
+  border-color: #c9c6c2;
+}
+
+.addon.is-included-preview .pick-check::after {
+  content: none;
 }
 
 .pick-check {

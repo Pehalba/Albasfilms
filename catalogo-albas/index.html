@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="one-page.css?v=20260311p" />
+    <link rel="stylesheet" href="one-page.css?v=20260311q" />
   </head>
   <body class="one-page-body">
     <div class="deck-shell">
@@ -177,7 +177,7 @@
                   >
                 </span>
                 <span class="offer-card-desc">
-                  Um filme horizontal para eternizar os momentos mais especiais do casamento
+                  Teaser cinematográfico de 1:30 · filme horizontal para eternizar os momentos mais especiais do casamento
                 </span>
               </span>
               <span class="offer-card-pick">
@@ -449,7 +449,7 @@
 
         function clearSharedVisual(btn) {
           if (!btn) return;
-          btn.classList.remove("is-selected", "is-included", "is-just-selected");
+          btn.classList.remove("is-selected", "is-included", "is-included-preview", "is-just-selected");
           btn.setAttribute("aria-pressed", "false");
         }
 
@@ -482,14 +482,14 @@
             } else if (hasStory) {
               storyBtn.classList.add("is-selected");
               storyBtn.setAttribute("aria-pressed", "true");
-              /* Já mostra incluso no Teaser, mesmo sem selecionar o card */
-              teaserBtn.classList.add("is-included");
-              teaserBtn.setAttribute("aria-pressed", "true");
+              /* Incluso no Teaser sem parecer selecionado (Teaser ainda desmarcado) */
+              teaserBtn.classList.add("is-included", "is-included-preview");
+              teaserBtn.setAttribute("aria-pressed", "false");
             } else if (hasTeaser) {
               teaserBtn.classList.add("is-selected");
               teaserBtn.setAttribute("aria-pressed", "true");
-              storyBtn.classList.add("is-included");
-              storyBtn.setAttribute("aria-pressed", "true");
+              storyBtn.classList.add("is-included", "is-included-preview");
+              storyBtn.setAttribute("aria-pressed", "false");
             }
           });
         }
