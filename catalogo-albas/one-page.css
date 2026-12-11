@@ -149,6 +149,7 @@ button {
   display: grid;
   grid-template-columns: 1fr;
   border-top: 1px solid var(--light-line);
+  border-bottom: none;
 }
 
 .pick-hint {
@@ -435,6 +436,11 @@ button {
 
 .addons {
   padding: 12px 24px 8px;
+  border-top: none;
+}
+
+#addonsBlock {
+  border-top: none;
 }
 
 .addons.extras {
@@ -452,7 +458,59 @@ button {
   margin-bottom: 12px;
 }
 
-.addons-title-sr {
+.addons-title-marquee {
+  display: none;
+  overflow: hidden;
+  margin: 0 -24px 12px;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.addons-title-track {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  width: -webkit-max-content;
+  width: max-content;
+  will-change: transform;
+}
+
+.addons-title-item,
+.addons-title-sep {
+  display: inline-block;
+  -ms-flex: 0 0 auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.addons-title-item {
+  padding: 0 4px;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  color: var(--black);
+}
+
+.addons-title-sep {
+  padding: 0 18px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--mid);
+}
+
+/* Esteira só depois de selecionar Storymaker */
+.addons:not(.is-locked) > .addons-title {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -464,55 +522,38 @@ button {
   border: 0;
 }
 
-.addons-title-marquee {
-  overflow: hidden;
-  margin: 0 -24px 4px;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+.addons:not(.is-locked) > .addons-title-marquee {
+  display: block;
 }
 
-.addons-title-track {
-  display: flex;
-  align-items: center;
-  width: max-content;
+.addons:not(.is-locked) > .addons-title-marquee .addons-title-track {
+  -webkit-animation: addons-title-marquee 18s linear infinite;
   animation: addons-title-marquee 18s linear infinite;
 }
 
-.addons-title-group {
-  display: flex;
-  align-items: center;
-  flex: 0 0 auto;
-  width: max-content;
-}
-
-.addons-title-marquee:hover .addons-title-track {
+.addons:not(.is-locked) > .addons-title-marquee:hover .addons-title-track {
+  -webkit-animation-play-state: paused;
   animation-play-state: paused;
 }
 
-.addons-title-item {
-  flex: 0 0 auto;
-  padding: 0 4px;
-  white-space: nowrap;
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: 22px;
-  letter-spacing: -0.01em;
-  color: var(--black);
-}
-
-.addons-title-sep {
-  flex: 0 0 auto;
-  padding: 0 18px;
-  font-size: 18px;
-  line-height: 1;
-  color: var(--mid);
+@-webkit-keyframes addons-title-marquee {
+  from {
+    -webkit-transform: translateX(0);
+    transform: translateX(0);
+  }
+  to {
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes addons-title-marquee {
   from {
+    -webkit-transform: translateX(0);
     transform: translateX(0);
   }
   to {
+    -webkit-transform: translateX(-50%);
     transform: translateX(-50%);
   }
 }
